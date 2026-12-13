@@ -1,0 +1,38 @@
+{
+  "name": "tawakkal-engineering-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
+    "browser-image-compression": "^2.0.2",
+    "clsx": "^2.1.1",
+    "firebase": "^13.5.0",
+    "i18next": "^27.2.12",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-hot-toast": "^2.6.1",
+    "react-i18next": "^18.0.3",
+    "react-router": "^8.5.4",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0"
+  }
+}
