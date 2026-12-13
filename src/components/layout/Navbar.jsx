@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
+  Building2,
   ChevronDown,
   LayoutDashboard,
   LogOut,
+  Mail,
+  MapPin,
   Menu,
+  Phone,
   User,
   X,
 } from 'lucide-react';
@@ -17,11 +21,13 @@ import { ConfirmModal } from '../ui/ConfirmModal';
 import { ArchitecturalNotch } from '../ui/ArchitecturalNotch';
 import { useSite } from '../../context/SiteContext';
 import { useAuth } from '../../context/AuthContext';
+import { getLocalized } from '../../utils/localize';
 
 export function Navbar() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { settings } = useSite();
   const { user, profile, isAdmin, logout } = useAuth();
+  const lang = i18n.language;
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -67,6 +73,7 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
+    { to: '/', label: t('nav.home') },
     { to: '/projects', label: t('nav.projects') },
     { to: '/services', label: t('nav.services') },
     { to: '/about', label: t('nav.about') },
@@ -104,6 +111,48 @@ export function Navbar() {
             : 'border-b border-[#DFD5C9] bg-[#F6F1EB]/95 shadow-xs backdrop-blur-md'
         }`}
       >
+        {/* Slim Top Info Bar (Name, Location & Contact — permanently sticky above navbar) */}
+        <div className="border-b border-white/10 bg-[#141210] text-[11px] text-stone-200">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 sm:px-8">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+              <span className="inline-flex items-center gap-1.5 font-bold tracking-wide text-white">
+                <img src="/tawakkal-engineering-icon.svg" alt="Tawakkal Engineering" className="h-4 w-4 object-contain bg-white" />
+                <span className="truncate">{t('brand.name')}</span>
+              </span>
+              <span className="hidden h-3 w-px bg-white/20 sm:inline-block" />
+              <span className="hidden items-center gap-1.5 text-stone-300 sm:inline-flex">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <span className="truncate">
+                  {getLocalized(settings?.address, lang, 'Karachi, Sindh, Pakistan')}
+                </span>
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-4 sm:gap-5">
+              {settings?.phone && (
+                <a
+                  href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                  dir="ltr"
+                  className="inline-flex items-center gap-1.5 font-medium text-stone-200 transition hover:text-sky-300"
+                >
+                  <Phone className="h-3 w-3 shrink-0 text-sky-400" />
+                  <span>{settings.phone}</span>
+                </a>
+              )}
+              {settings?.email && (
+                <a
+                  href={`mailto:${settings.email}`}
+                  dir="ltr"
+                  className="hidden items-center gap-1.5 font-medium text-stone-300 transition hover:text-sky-300 md:inline-flex"
+                >
+                  <Mail className="h-3 w-3 shrink-0 text-sky-400" />
+                  <span>{settings.email}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
         {/* 3-Column Symmetric Grid guarantees dead-center navlinks and zero overlap */}
         <div
           className={`mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] ${

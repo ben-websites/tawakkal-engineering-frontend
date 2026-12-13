@@ -143,7 +143,7 @@ export function HomePage() {
               </p>
             </motion.div>
 
-            {/* Lower Split Row: Display Headline + CTA on Left, Clean Borderless Editorial Copy on Right */}
+            {/* Lower Split Row: Welcoming Display Headline + CTA on Left, Clean Editorial Copy on Right */}
             <div className="grid items-end gap-10 lg:grid-cols-12">
               <motion.div
                 initial={{ opacity: 0, y: 26 }}
@@ -151,13 +151,17 @@ export function HomePage() {
                 transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:col-span-7"
               >
-                <h1 className="text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl md:text-7xl">
+                <p className="mb-2 inline-flex items-center gap-2.5 text-lg font-medium tracking-wide text-sky-200 sm:text-2xl">
+                  <span className="h-[2px] w-7 bg-sky-400" />
+                  <span>{t('hero.welcome')}</span>
+                </p>
+                <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl md:text-7xl">
                   <span className="block">
-                    {getLocalized(company?.heroTitlePrimary, lang, 'Building')}
+                    {lang === 'ur' ? 'توکل' : 'Tawakkal'}
                   </span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <span className="font-editorial-italic text-6xl font-normal text-sky-100 sm:text-7xl md:text-[86px]">
-                      {getLocalized(company?.heroTitleAccent, lang, 'Beyond.')}
+                    <span className="font-editorial-italic text-6xl font-normal text-sky-100 sm:text-7xl md:text-[84px]">
+                      {lang === 'ur' ? 'انجینئرنگ۔' : 'Engineering.'}
                     </span>
                     <PillButton to="/contact" variant="glass" size="md">
                       {t('hero.cta')}

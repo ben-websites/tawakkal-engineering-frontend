@@ -18,7 +18,8 @@
     "admin": "Admin"
   },
   "hero": {
-    "kicker": "Delivering integrated civil construction and specialized engineering operations across Karachi.",
+    "welcome": "Welcome to",
+    "kicker": "Building Infrastructure. Powering Progress across Karachi, Pakistan.",
     "rightTitle": "Engineering can mean",
     "rightDesc": "Civil structures, precision petrol stations, reliable electrical systems, and clean solar energy under one roof.",
     "cta": "Contact us",
