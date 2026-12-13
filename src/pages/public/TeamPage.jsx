@@ -30,7 +30,7 @@ export function TeamPage() {
         titlePrimary={t('team.titlePrimary')}
         titleAccent={t('team.titleAccent')}
         subtitle={t('team.subtitle')}
-        backgroundImage="/images/technical-calibration.jpg"
+        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188809/tawakkal-engineering/site/technical-calibration.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.team') },

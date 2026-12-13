@@ -201,7 +201,7 @@ export function AdminServicesPage() {
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3.5">
                         <img
-                          src={item.coverImage || '/images/commercial-building.jpg'}
+                          src={item.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                           alt={item.title?.en}
                           className="h-11 w-16 rounded-lg object-cover bg-slate-100"
                         />

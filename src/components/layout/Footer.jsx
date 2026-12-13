@@ -20,7 +20,7 @@ export function Footer() {
       {/* Subtle architectural background photo texture */}
       <div
         className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.07]"
-        style={{ backgroundImage: "url('/images/hero-architecture.jpg')" }}
+        style={{ backgroundImage: "url('https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg')" }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8">

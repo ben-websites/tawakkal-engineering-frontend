@@ -12,22 +12,22 @@ import { usePageSeo } from '../../utils/seo';
 
 const HERO_SLIDES = [
   {
-    image: '/images/hero-architecture.jpg',
+    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg',
     labelEn: 'Civil & Commercial Construction',
     labelUr: 'سول اور کمرشل تعمیرات',
   },
   {
-    image: '/images/petrol-pump.jpg',
+    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg',
     labelEn: 'Petrol Pump Construction & Calibration',
     labelUr: 'پیٹرول پمپ کی تعمیر و کیلیبریشن',
   },
   {
-    image: '/images/electrical-engineering.jpg',
+    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188736/tawakkal-engineering/site/electrical-engineering.jpg',
     labelEn: 'Electrical Engineering Systems',
     labelUr: 'الیکٹریکل انجینئرنگ سسٹمز',
   },
   {
-    image: '/images/solar-energy.jpg',
+    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188802/tawakkal-engineering/site/solar-energy.jpg',
     labelEn: 'Solar Energy Solutions',
     labelUr: 'سولر انرجی سولیوشنز',
   },
@@ -296,7 +296,7 @@ export function HomePage() {
                 <Link to={`/projects/${project.slug}`} className="group block">
                   <div className="relative aspect-[4/4.1] w-full overflow-hidden rounded-2xl bg-[#DFD5C9] shadow-sm">
                     <img
-                      src={project.coverImage || '/images/commercial-building.jpg'}
+                      src={project.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                       alt={getLocalized(project.title, lang)}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -442,7 +442,7 @@ export function HomePage() {
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-[#141210] shadow-lg">
             <img
-              src={SERVICE_DIVISION_META[activeDivision]?.image || '/images/petrol-pump.jpg'}
+              src={SERVICE_DIVISION_META[activeDivision]?.image || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg'}
               alt="Tawakkal Engineering Divisions"
               className="h-[460px] w-full object-cover transition-all duration-700 sm:h-[490px]"
             />
@@ -559,7 +559,7 @@ export function HomePage() {
                     className="group block overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]"
                   >
                     <img
-                      src={service.coverImage || '/images/commercial-building.jpg'}
+                      src={service.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                       alt={getLocalized(service.title, lang)}
                       loading="lazy"
                       className="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-76"
@@ -576,7 +576,7 @@ export function HomePage() {
       <section className="relative overflow-hidden border-y border-[#DFD5C9] bg-[#161310] py-20 text-white">
         <div
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: "url('/images/commercial-building.jpg')" }}
+          style={{ backgroundImage: "url('https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#091622]/92 via-[#18130F]/88 to-[#091622]/92" />
 

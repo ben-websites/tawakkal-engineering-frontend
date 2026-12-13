@@ -39,7 +39,7 @@ export function GalleryPage() {
         titlePrimary={t('gallery.titlePrimary')}
         titleAccent={t('gallery.titleAccent')}
         subtitle={t('gallery.subtitle')}
-        backgroundImage="/images/solar-energy.jpg"
+        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188802/tawakkal-engineering/site/solar-energy.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.gallery') },

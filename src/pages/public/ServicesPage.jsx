@@ -46,7 +46,7 @@ export function ServicesPage() {
   const heroBg =
     selectedDivision !== 'all' && SERVICE_DIVISION_META[selectedDivision]?.image
       ? SERVICE_DIVISION_META[selectedDivision].image
-      : '/images/petrol-pump.jpg';
+      : 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg';
 
   return (
     <div className="bg-[#F6F1EB]">
@@ -153,7 +153,7 @@ export function ServicesPage() {
                       className="group block overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm"
                     >
                       <img
-                        src={service.coverImage || divMeta?.image || '/images/commercial-building.jpg'}
+                        src={service.coverImage || divMeta?.image || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                         alt={getLocalized(service.title, lang)}
                         loading="lazy"
                         className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-84"

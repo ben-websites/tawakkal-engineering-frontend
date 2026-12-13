@@ -194,7 +194,7 @@ export function AdminProjectsPage() {
               >
                 <div className="relative h-44 bg-slate-100">
                   <img
-                    src={item.coverImage || '/images/commercial-building.jpg'}
+                    src={item.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                     alt={item.title?.en}
                     className="h-full w-full object-cover"
                   />

@@ -69,10 +69,10 @@ export function AdminLayout() {
             </div>
             <div>
               <div className="text-sm font-extrabold tracking-wide text-white">
-                TAWAKKAL
+                Tawakkal Engineering
               </div>
               <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-400">
-                Admin CMS
+                Administrator
               </div>
             </div>
           </Link>

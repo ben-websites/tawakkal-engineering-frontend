@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import imageCompression from 'browser-image-compression';
-import { Upload, Loader2, X } from 'lucide-react';
+import { CloudUpload, Loader2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { adminApi } from '../../services/api';
 
 export function ImageUploader({
   value = '',
   onChange,
+  onUploaded,
   folder = 'uploads',
-  label = 'Image',
+  label = 'Image (Cloudinary)',
 }) {
   const [uploading, setUploading] = useState(false);
 
@@ -30,9 +31,10 @@ export function ImageUploader({
       });
       const res = await adminApi.uploadImage(compressed, folder);
       onChange?.(res.data.url);
-      toast.success('Image uploaded successfully.');
+      onUploaded?.(res.data);
+      toast.success('Image uploaded to Cloudinary.');
     } catch (err) {
-      toast.error(err.message || 'Image upload failed.');
+      toast.error(err.message || 'Cloudinary image upload failed.');
     } finally {
       setUploading(false);
       e.target.value = '';
@@ -50,12 +52,12 @@ export function ImageUploader({
           type="text"
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
-          placeholder="/images/petrol-pump.jpg or https://..."
+          placeholder="https://res.cloudinary.com/..."
           className="flex-1 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#101E2B] focus:border-[#0167C1] focus:outline-none"
         />
         <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#0167C1] bg-[#EBF4FC] px-4 py-2.5 text-xs font-semibold text-[#0167C1] transition hover:bg-[#0167C1] hover:text-white">
-          {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-          <span>{uploading ? 'Uploading...' : 'Upload Photo'}</span>
+          {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <CloudUpload className="h-4 w-4" />}
+          <span>{uploading ? 'Uploading...' : 'Upload to Cloudinary'}</span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -78,7 +80,10 @@ export function ImageUploader({
           />
           <button
             type="button"
-            onClick={() => onChange?.('')}
+            onClick={() => {
+              onChange?.('');
+              onUploaded?.({ url: '', publicId: '' });
+            }}
             title="Remove image"
             className="absolute right-1.5 top-1.5 rounded-full bg-[#091622]/80 p-1 text-white hover:bg-red-600"
           >

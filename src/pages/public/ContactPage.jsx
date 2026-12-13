@@ -108,7 +108,7 @@ export function ContactPage() {
         titlePrimary={t('contact.titlePrimary')}
         titleAccent={t('contact.titleAccent')}
         subtitle={t('contact.subtitle')}
-        backgroundImage="/images/electrical-engineering.jpg"
+        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188736/tawakkal-engineering/site/electrical-engineering.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.contact') },
@@ -145,7 +145,7 @@ export function ContactPage() {
           <Reveal className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl bg-[#141210] p-8 text-white shadow-md">
               <img
-                src="/images/hero-architecture.jpg"
+                src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg"
                 alt=""
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
               />

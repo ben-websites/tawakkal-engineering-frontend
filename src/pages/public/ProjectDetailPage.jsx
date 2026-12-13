@@ -91,7 +91,7 @@ export function ProjectDetailPage() {
       ? project.images
       : project.coverImage
         ? [project.coverImage]
-        : ['/images/commercial-building.jpg'];
+        : ['https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'];
 
   const activePhoto = images[activePhotoIdx] || images[0];
   const relatedProjects = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
@@ -340,7 +340,7 @@ export function ProjectDetailPage() {
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]">
                     <img
-                      src={item.coverImage || '/images/commercial-building.jpg'}
+                      src={item.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                       alt={getLocalized(item.title, lang)}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />

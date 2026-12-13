@@ -183,7 +183,7 @@ export function AdminDashboardPage() {
                 return (
                   <div key={proj.id} className="flex items-center gap-3.5 py-3.5">
                     <img
-                      src={proj.coverImage || '/images/commercial-building.jpg'}
+                      src={proj.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
                       alt={proj.title?.en}
                       className="h-11 w-14 shrink-0 rounded-lg object-cover bg-slate-100"
                     />

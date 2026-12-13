@@ -107,7 +107,7 @@ export function LoginPage({ defaultMode = 'signin' }) {
       {/* Left Architectural Showcase Panel */}
       <div className="relative hidden overflow-hidden bg-[#141210] lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-12">
         <img
-          src="/images/hero-architecture.jpg"
+          src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg"
           alt="Tawakkal Engineering Karachi"
           className="absolute inset-0 h-full w-full object-cover opacity-55"
         />

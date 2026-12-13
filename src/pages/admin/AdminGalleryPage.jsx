@@ -12,6 +12,7 @@ const emptyItem = {
   category: 'commercial',
   location: { en: 'Karachi, Pakistan', ur: 'کراچی، پاکستان' },
   imageUrl: '',
+  imagePublicId: '',
   published: true,
 };
 
@@ -154,10 +155,17 @@ export function AdminGalleryPage() {
 
             <form onSubmit={handleSave} className="mt-6 space-y-5">
               <ImageUploader
-                label="Photograph *"
+                label="Photograph (Cloudinary) *"
                 folder="gallery"
                 value={form.imageUrl}
                 onChange={(url) => setForm({ ...form, imageUrl: url })}
+                onUploaded={(meta) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    imageUrl: meta.url || prev.imageUrl,
+                    imagePublicId: meta.publicId || '',
+                  }))
+                }
               />
 
               <div className="grid gap-4 sm:grid-cols-2">
