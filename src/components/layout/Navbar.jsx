@@ -106,8 +106,8 @@ export function Navbar() {
       >
         {/* 3-Column Symmetric Grid guarantees dead-center navlinks and zero overlap */}
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-start ${
-            overlayMode ? 'pt-0' : 'py-2.5 lg:items-center'
+          className={`mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] ${
+            overlayMode ? 'pt-0 lg:items-start' : 'py-2.5 lg:items-center'
           }`}
         >
           {/* Left Column: Official SVG Logo */}
