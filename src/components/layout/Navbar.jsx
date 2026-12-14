@@ -73,7 +73,6 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { to: '/', label: t('nav.home') },
     { to: '/projects', label: t('nav.projects') },
     { to: '/services', label: t('nav.services') },
     { to: '/about', label: t('nav.about') },
@@ -105,11 +104,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          overlayMode
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${overlayMode
             ? 'bg-transparent'
             : 'border-b border-[#DFD5C9] bg-[#F6F1EB]/95 shadow-xs backdrop-blur-md'
-        }`}
+          }`}
       >
         {/* Slim Top Info Bar (Name, Location & Contact — permanently sticky above navbar) */}
         <div className="border-b border-white/10 bg-[#141210] text-[11px] text-stone-200">
@@ -155,9 +153,8 @@ export function Navbar() {
 
         {/* 3-Column Symmetric Grid guarantees dead-center navlinks and zero overlap */}
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] ${
-            overlayMode ? 'pt-0 lg:items-start' : 'py-2.5 lg:items-center'
-          }`}
+          className={`mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] ${overlayMode ? 'pt-0 lg:items-start' : 'py-2.5 lg:items-center'
+            }`}
         >
           {/* Left Column: Official SVG Logo */}
           <div className={`flex items-center justify-self-start ${overlayMode ? 'pt-3.5' : ''}`}>
@@ -182,10 +179,9 @@ export function Navbar() {
                       key={item.to}
                       to={item.to}
                       className={({ isActive }) =>
-                        `whitespace-nowrap text-[13px] font-semibold transition-colors ${
-                          isActive
-                            ? 'text-[#0167C1]'
-                            : 'text-[#101E2B]/85 hover:text-[#0167C1]'
+                        `whitespace-nowrap text-[13px] font-semibold transition-colors ${isActive
+                          ? 'text-[#0167C1]'
+                          : 'text-[#101E2B]/85 hover:text-[#0167C1]'
                         }`
                       }
                     >
@@ -201,10 +197,9 @@ export function Navbar() {
                     key={item.to}
                     to={item.to}
                     className={({ isActive }) =>
-                      `whitespace-nowrap text-[13.5px] font-semibold transition-colors ${
-                        isActive
-                          ? 'text-[#0167C1]'
-                          : 'text-[#101E2B]/80 hover:text-[#0167C1]'
+                      `whitespace-nowrap text-[13.5px] font-semibold transition-colors ${isActive
+                        ? 'text-[#0167C1]'
+                        : 'text-[#101E2B]/80 hover:text-[#0167C1]'
                       }`
                     }
                   >
@@ -217,9 +212,8 @@ export function Navbar() {
 
           {/* Right Column: Language Switcher + Get Started / User Profile */}
           <div
-            className={`hidden items-center gap-2.5 justify-self-end lg:flex ${
-              overlayMode ? 'pt-3.5' : ''
-            }`}
+            className={`hidden items-center gap-2.5 justify-self-end lg:flex ${overlayMode ? 'pt-3.5' : ''
+              }`}
           >
             {settings?.enableUrdu !== false && (
               <LanguageSwitcher theme={overlayMode ? 'dark' : 'light'} />
@@ -230,11 +224,10 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((prev) => !prev)}
-                  className={`inline-flex h-10 items-center gap-2.5 rounded-full border ps-1.5 pe-3.5 text-xs font-semibold transition-all ${
-                    overlayMode
+                  className={`inline-flex h-10 items-center gap-2.5 rounded-full border ps-1.5 pe-3.5 text-xs font-semibold transition-all ${overlayMode
                       ? 'border-white/40 bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
                       : 'border-[#DFD5C9] bg-[#FBF8F4] text-[#101E2B] hover:border-[#0167C1]'
-                  }`}
+                    }`}
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0167C1] text-[11px] font-bold text-white">
                     {initials}
@@ -305,11 +298,10 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
-                overlayMode
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${overlayMode
                   ? 'border-white/40 bg-white/15 text-white backdrop-blur-md'
                   : 'border-[#DFD5C9] bg-[#FBF8F4] text-[#101E2B]'
-              }`}
+                }`}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -331,10 +323,9 @@ export function Navbar() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
-                      isActive
-                        ? 'bg-[#EBF4FC] text-[#0167C1]'
-                        : 'text-[#101E2B] hover:bg-[#EDE5DC]'
+                    `rounded-xl px-4 py-2.5 text-sm font-semibold transition ${isActive
+                      ? 'bg-[#EBF4FC] text-[#0167C1]'
+                      : 'text-[#101E2B] hover:bg-[#EDE5DC]'
                     }`
                   }
                 >
