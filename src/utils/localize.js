@@ -25,7 +25,7 @@ export const SERVICE_DIVISION_META = {
     shortUr: 'سول تعمیرات',
     descEn: 'Petrol pump construction, residential buildings, flats, commercial buildings and general civil works.',
     descUr: 'پیٹرول پمپ کی تعمیر، رہائشی عمارتیں، فلیٹس، کمرشل بلڈنگز اور جنرل سول ورکس۔',
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg',
+    image: '/images/petrol-pump.jpg',
   },
   'technical-calibration': {
     number: '02',
@@ -35,7 +35,7 @@ export const SERVICE_DIVISION_META = {
     shortUr: 'کیلیبریشن سروسز',
     descEn: 'Petrol pump calibration, technical operations and specialized engineering services.',
     descUr: 'پیٹرول پمپ کیلیبریشن، تکنیکی آپریشنز اور خصوصی انجینئرنگ خدمات۔',
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188809/tawakkal-engineering/site/technical-calibration.jpg',
+    image: '/images/technical-calibration.jpg',
   },
   'electrical-engineering': {
     number: '03',
@@ -45,7 +45,7 @@ export const SERVICE_DIVISION_META = {
     shortUr: 'الیکٹریکل ورکس',
     descEn: 'Electrical installations, commercial wiring, switchgear, earthing and maintenance works.',
     descUr: 'الیکٹریکل انسٹالیشن، کمرشل وائرنگ، سوئچ گیئر اور مینٹیننس کی خدمات۔',
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188736/tawakkal-engineering/site/electrical-engineering.jpg',
+    image: '/images/electrical-engineering.jpg',
   },
   'solar-energy': {
     number: '04',
@@ -55,7 +55,7 @@ export const SERVICE_DIVISION_META = {
     shortUr: 'سولر انرجی',
     descEn: 'Solar panel sales, installation, system solutions and installment-based purchasing.',
     descUr: 'سولر پینل فروخت، انسٹالیشن، مکمل سسٹمز اور آسان اقساط کی سہولت۔',
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188802/tawakkal-engineering/site/solar-energy.jpg',
+    image: '/images/solar-energy.jpg',
   },
 };
 

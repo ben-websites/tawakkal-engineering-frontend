@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, CheckCircle2, MapPin } from 'lucide-react';
-import { publicApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
+import { SERVICE_TECH_SPECS } from '../../data/engineeringDetails';
 import { usePageSeo } from '../../utils/seo';
 
 export function ServiceDetailPage() {
@@ -15,30 +14,7 @@ export function ServiceDetailPage() {
   const { services } = useSite();
   const lang = i18n.language;
 
-  const [service, setService] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    publicApi
-      .getServiceBySlug(slug)
-      .then((data) => {
-        if (active) {
-          setService(data);
-          setError('');
-        }
-      })
-      .catch((err) => {
-        if (active) setError(err.message || 'Service not found.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [slug]);
+  const service = services.find((s) => s.slug === slug) || null;
 
   usePageSeo({
     title:
@@ -50,19 +26,11 @@ export function ServiceDetailPage() {
       getLocalized(service?.shortDescription, lang),
   });
 
-  if (loading) {
-    return (
-      <div className="mx-auto max-w-7xl px-5 py-24 text-center sm:px-8">
-        <p className="text-sm text-stone-500">{t('common.loading')}</p>
-      </div>
-    );
-  }
-
-  if (error || !service) {
+  if (!service) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
         <h1 className="text-2xl font-bold text-[#101E2B]">{t('common.notFoundTitle')}</h1>
-        <p className="mt-2 text-sm text-stone-600">{error}</p>
+        <p className="mt-2 text-sm text-stone-600">{t('common.notFoundDesc')}</p>
         <div className="mt-6">
           <PillButton to="/services" variant="primary">
             {t('services.backToServices')}
@@ -73,6 +41,7 @@ export function ServiceDetailPage() {
   }
 
   const divMeta = SERVICE_DIVISION_META[service.division];
+  const techSpecs = SERVICE_TECH_SPECS[service.slug] || [];
   const related = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   return (
@@ -103,7 +72,7 @@ export function ServiceDetailPage() {
         <Reveal delay={0.08}>
           <div className="mt-10 overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm">
             <img
-              src={service.coverImage || divMeta?.image || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
+              src={service.coverImage || divMeta?.image || '/images/commercial-building.jpg'}
               alt={getLocalized(service.title, lang)}
               className="h-[340px] w-full object-cover sm:h-[480px]"
             />
@@ -122,6 +91,31 @@ export function ServiceDetailPage() {
                 </p>
               </div>
             </Reveal>
+
+            {techSpecs.length > 0 && (
+              <Reveal delay={0.06}>
+                <div>
+                  <h2 className="text-xl font-bold text-[#101E2B]">
+                    {lang === 'ur' ? 'تکنیکی معیارات اور میٹیریل تفصیلات' : 'Technical Specifications & Material Standards'}
+                  </h2>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {techSpecs.map((spec, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl border border-[#DFD5C9] bg-[#FBF8F4] p-4"
+                      >
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E4F37]">
+                          {getLocalized(spec.label, lang)}
+                        </div>
+                        <div className="mt-1 text-sm font-bold text-[#101E2B]">
+                          {getLocalized(spec.value, lang)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            )}
 
             {Array.isArray(service.scopeOfWork) && service.scopeOfWork.length > 0 && (
               <Reveal delay={0.08}>
@@ -224,7 +218,7 @@ export function ServiceDetailPage() {
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]">
                     <img
-                      src={item.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
+                      src={item.coverImage || '/images/commercial-building.jpg'}
                       alt={getLocalized(item.title, lang)}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />

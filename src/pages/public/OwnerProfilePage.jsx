@@ -92,7 +92,7 @@ export function OwnerProfilePage() {
         titlePrimary={ownerName}
         titleAccent={lang === 'ur' ? '— بانی' : '— Founder'}
         subtitle={ownerRole}
-        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg"
+        backgroundImage="/images/commercial-building.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.about'), to: '/about' },
@@ -127,7 +127,7 @@ export function OwnerProfilePage() {
                   ) : (
                     <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center">
                       <img
-                        src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg"
+                        src="/images/hero-architecture.jpg"
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover opacity-25"
                       />
@@ -246,7 +246,7 @@ export function OwnerProfilePage() {
       {/* Areas of Executive Oversight with Background Image */}
       <section className="relative overflow-hidden border-t border-[#DFD5C9] bg-[#141210] py-20 text-white">
         <img
-          src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188736/tawakkal-engineering/site/electrical-engineering.jpg"
+          src="/images/electrical-engineering.jpg"
           alt="Engineering Oversight"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
         />

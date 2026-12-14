@@ -1,12 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { publicApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
-import { useAuth } from '../../context/AuthContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { ConfirmModal } from '../../components/ui/ConfirmModal';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
@@ -16,7 +14,6 @@ import { usePageSeo } from '../../utils/seo';
 export function ContactPage() {
   const { t, i18n } = useTranslation();
   const { settings, services } = useSite();
-  const { user, profile } = useAuth();
   const [searchParams] = useSearchParams();
   const lang = i18n.language;
 
@@ -26,7 +23,6 @@ export function ContactPage() {
     register,
     handleSubmit,
     reset,
-    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -40,54 +36,49 @@ export function ContactPage() {
     },
   });
 
-  // Automatically prefill logged-in customer details
-  useEffect(() => {
-    if (user || profile) {
-      if (profile?.name || user?.displayName) setValue('name', profile?.name || user.displayName);
-      if (profile?.phone) setValue('phone', profile.phone);
-      if (user?.email) setValue('email', user.email);
-      if (profile?.companyName) setValue('companyName', profile.companyName);
-    }
-  }, [user, profile, setValue]);
-
   const [pendingData, setPendingData] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedRecord, setSubmittedRecord] = useState(null);
 
   usePageSeo({
     title: t('nav.contact'),
     description: t('contact.subtitle'),
   });
 
-  const onFormValid = (data) => {
-    setPendingData(data);
-  };
-
-  const confirmSubmission = async () => {
-    if (!pendingData) return;
-    setSubmitting(true);
-    try {
-      await publicApi.submitInquiry({
-        ...pendingData,
-        language: lang,
-      });
-      toast.success(t('contact.successTitle'));
-      setSubmitted(true);
-      setPendingData(null);
-      reset();
-    } catch (err) {
-      toast.error(err.message || t('common.error'));
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const whatsappDigits = (settings?.whatsapp || settings?.phone || '').replace(/[^0-9]/g, '');
+  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923000000000').replace(
+    /[^0-9]/g,
+    ''
+  );
   const whatsappLink = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
         'Assalam-o-Alaikum Tawakkal Engineering, I would like to inquire about your services.'
       )}`
     : null;
+
+  const buildInquiryWhatsappUrl = (data) => {
+    const lines = [
+      'Assalam-o-Alaikum Tawakkal Engineering,',
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      data.email ? `Email: ${data.email}` : null,
+      data.companyName ? `Company: ${data.companyName}` : null,
+      `Service: ${data.service}`,
+      `Location: ${data.location || 'Karachi, Pakistan'}`,
+      `Details: ${data.message}`,
+    ].filter(Boolean);
+    return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const onFormValid = (data) => {
+    setPendingData(data);
+  };
+
+  const confirmSubmission = () => {
+    if (!pendingData) return;
+    setSubmittedRecord(pendingData);
+    setPendingData(null);
+    toast.success(t('contact.successTitle'));
+    reset();
+  };
 
   const serviceOptions = [
     'Construction & Civil Engineering',
@@ -108,7 +99,7 @@ export function ContactPage() {
         titlePrimary={t('contact.titlePrimary')}
         titleAccent={t('contact.titleAccent')}
         subtitle={t('contact.subtitle')}
-        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188736/tawakkal-engineering/site/electrical-engineering.jpg"
+        backgroundImage="/images/electrical-engineering.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.contact') },
@@ -141,11 +132,10 @@ export function ContactPage() {
 
       <section className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Contact Details Column */}
           <Reveal className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl bg-[#141210] p-8 text-white shadow-md">
               <img
-                src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg"
+                src="/images/hero-architecture.jpg"
                 alt=""
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
               />
@@ -205,9 +195,8 @@ export function ContactPage() {
             </div>
           </Reveal>
 
-          {/* Inquiry Form Column */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            {submitted ? (
+            {submittedRecord ? (
               <div className="rounded-3xl border border-emerald-200 bg-[#FBF8F4] p-10 text-center shadow-sm animate-soft-fade">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                   <CheckCircle2 className="h-7 w-7" />
@@ -218,10 +207,19 @@ export function ContactPage() {
                 <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-stone-600">
                   {t('contact.successDesc')}
                 </p>
-                <div className="mt-7">
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={buildInquiryWhatsappUrl(submittedRecord)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>{lang === 'ur' ? 'واٹس ایپ پر بھیجیں' : 'Send Directly on WhatsApp'}</span>
+                  </a>
                   <PillButton
-                    onClick={() => setSubmitted(false)}
-                    variant="primary"
+                    onClick={() => setSubmittedRecord(null)}
+                    variant="outline"
                   >
                     {t('contact.sendAnother')}
                   </PillButton>
@@ -371,7 +369,6 @@ export function ContactPage() {
         confirmLabel={t('contact.confirmYes')}
         cancelLabel={t('contact.cancel')}
         variant="primary"
-        loading={submitting}
         onConfirm={confirmSubmission}
         onCancel={() => setPendingData(null)}
       />

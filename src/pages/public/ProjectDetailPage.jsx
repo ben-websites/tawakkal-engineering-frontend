@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,7 +12,6 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { publicApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { Reveal } from '../../components/ui/MotionPrimitives';
@@ -21,6 +20,7 @@ import {
   PROJECT_CATEGORY_META,
   PROJECT_STATUS_META,
 } from '../../utils/localize';
+import { PROJECT_CASE_DETAILS } from '../../data/engineeringDetails';
 import { usePageSeo } from '../../utils/seo';
 
 export function ProjectDetailPage() {
@@ -29,52 +29,22 @@ export function ProjectDetailPage() {
   const { projects } = useSite();
   const lang = i18n.language;
 
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const project = projects.find((p) => p.slug === slug) || null;
+  const [photoState, setPhotoState] = useState({ slug, idx: 0 });
   const [lightboxImg, setLightboxImg] = useState(null);
 
-  useEffect(() => {
-    let active = true;
-    publicApi
-      .getProjectBySlug(slug)
-      .then((data) => {
-        if (active) {
-          setProject(data);
-          setActivePhotoIdx(0);
-          setError('');
-        }
-      })
-      .catch((err) => {
-        if (active) setError(err.message || 'Project not found.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [slug]);
+  const activePhotoIdx = photoState.slug === slug ? photoState.idx : 0;
 
   usePageSeo({
     title: getLocalized(project?.title, lang) || t('nav.projects'),
     description: getLocalized(project?.shortDescription, lang),
   });
 
-  if (loading) {
-    return (
-      <div className="mx-auto max-w-7xl px-5 py-24 text-center sm:px-8">
-        <p className="text-sm text-stone-500">{t('common.loading')}</p>
-      </div>
-    );
-  }
-
-  if (error || !project) {
+  if (!project) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
         <h1 className="text-2xl font-bold text-[#101E2B]">{t('common.notFoundTitle')}</h1>
-        <p className="mt-2 text-sm text-stone-600">{error}</p>
+        <p className="mt-2 text-sm text-stone-600">{t('common.notFoundDesc')}</p>
         <div className="mt-6">
           <PillButton to="/projects" variant="primary">
             {t('projects.backToProjects')}
@@ -91,9 +61,10 @@ export function ProjectDetailPage() {
       ? project.images
       : project.coverImage
         ? [project.coverImage]
-        : ['https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'];
+        : ['/images/commercial-building.jpg'];
 
   const activePhoto = images[activePhotoIdx] || images[0];
+  const caseDetails = PROJECT_CASE_DETAILS[project.slug] || null;
   const relatedProjects = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
 
   const executionStages = [
@@ -125,7 +96,6 @@ export function ProjectDetailPage() {
           <span>{t('projects.backToProjects')}</span>
         </Link>
 
-        {/* Header */}
         <Reveal>
           <div className="mt-6 max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
@@ -143,13 +113,17 @@ export function ProjectDetailPage() {
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#101E2B] sm:text-5xl">
               {getLocalized(project.title, lang)}
             </h1>
+            {project.scale && (
+              <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#DFD5C9] bg-[#FBF8F4] px-4 py-1.5 text-xs font-bold text-[#0167C1]">
+                <span>{project.scale}</span>
+              </p>
+            )}
             <p className="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">
               {getLocalized(project.shortDescription, lang)}
             </p>
           </div>
         </Reveal>
 
-        {/* Structured Specifications Strip */}
         <Reveal delay={0.06}>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="rounded-2xl border border-[#DFD5C9] bg-[#FBF8F4] p-4">
@@ -191,7 +165,6 @@ export function ProjectDetailPage() {
           </div>
         </Reveal>
 
-        {/* Interactive Hero Gallery Viewer */}
         <Reveal delay={0.1}>
           <div className="mt-8 space-y-4">
             <div className="group relative overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm">
@@ -217,7 +190,7 @@ export function ProjectDetailPage() {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setActivePhotoIdx(idx)}
+                    onClick={() => setPhotoState({ slug, idx })}
                     className={`overflow-hidden rounded-xl border-2 transition ${
                       idx === activePhotoIdx
                         ? 'border-[#0167C1] shadow-sm'
@@ -236,7 +209,6 @@ export function ProjectDetailPage() {
           </div>
         </Reveal>
 
-        {/* Detailed Narrative + Services Performed + Execution Phases */}
         <div className="mt-14 grid gap-10 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
             <Reveal>
@@ -249,6 +221,31 @@ export function ProjectDetailPage() {
                 </p>
               </div>
             </Reveal>
+
+            {caseDetails && (
+              <Reveal delay={0.05}>
+                <div className="rounded-3xl border border-[#DFD5C9] bg-[#FBF8F4] p-7 sm:p-9">
+                  <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#0167C1]">
+                    {lang === 'ur' ? 'انجینئرنگ چیلنج اور تکنیکی حل' : 'Engineering Challenge & Technical Solution'}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base">
+                    {getLocalized(caseDetails.challenge, lang)}
+                  </p>
+                  {Array.isArray(caseDetails.specs) && (
+                    <div className="mt-6 grid gap-3 border-t border-[#E7DED3] pt-5 sm:grid-cols-2">
+                      {caseDetails.specs.map((sp, i) => (
+                        <div key={i} className="rounded-xl bg-[#F6F1EB] p-3.5">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#6E4F37]">
+                            {sp.label}
+                          </div>
+                          <div className="mt-1 text-sm font-bold text-[#101E2B]">{sp.value}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </Reveal>
+            )}
 
             <Reveal delay={0.08}>
               <div>
@@ -317,7 +314,6 @@ export function ProjectDetailPage() {
           </div>
         </div>
 
-        {/* Related Projects */}
         {relatedProjects.length > 0 && (
           <div className="mt-20 border-t border-[#DFD5C9] pt-14">
             <div className="flex items-center justify-between gap-4">
@@ -340,7 +336,7 @@ export function ProjectDetailPage() {
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]">
                     <img
-                      src={item.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
+                      src={item.coverImage || '/images/commercial-building.jpg'}
                       alt={getLocalized(item.title, lang)}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
@@ -358,7 +354,6 @@ export function ProjectDetailPage() {
         )}
       </section>
 
-      {/* Lightbox */}
       {lightboxImg && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center bg-[#091622]/90 p-4 backdrop-blur-xs"

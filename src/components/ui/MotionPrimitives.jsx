@@ -62,7 +62,7 @@ export function PageHero({
   titlePrimary,
   titleAccent,
   subtitle,
-  backgroundImage = 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg',
+  backgroundImage = '/images/hero-architecture.jpg',
   breadcrumbs = [],
   actions = null,
   metrics = [],

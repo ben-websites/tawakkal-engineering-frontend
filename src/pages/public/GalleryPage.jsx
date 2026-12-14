@@ -1,17 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Expand, X } from 'lucide-react';
-import { publicApi } from '../../services/api';
+import { useSite } from '../../context/SiteContext';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized, PROJECT_CATEGORY_META } from '../../utils/localize';
 import { usePageSeo } from '../../utils/seo';
 
 export function GalleryPage() {
   const { t, i18n } = useTranslation();
+  const { gallery: items } = useSite();
   const lang = i18n.language;
 
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState('all');
   const [selected, setSelected] = useState(null);
 
@@ -19,14 +18,6 @@ export function GalleryPage() {
     title: t('nav.gallery'),
     description: t('gallery.subtitle'),
   });
-
-  useEffect(() => {
-    publicApi
-      .getGallery()
-      .then((data) => setItems(Array.isArray(data) ? data : []))
-      .catch(() => setItems([]))
-      .finally(() => setLoading(false));
-  }, []);
 
   const categories = Object.entries(PROJECT_CATEGORY_META);
   const filtered =
@@ -39,7 +30,7 @@ export function GalleryPage() {
         titlePrimary={t('gallery.titlePrimary')}
         titleAccent={t('gallery.titleAccent')}
         subtitle={t('gallery.subtitle')}
-        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188802/tawakkal-engineering/site/solar-energy.jpg"
+        backgroundImage="/images/solar-energy.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.gallery') },
@@ -65,16 +56,14 @@ export function GalleryPage() {
       />
 
       <section className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
-        {loading ? (
-          <p className="py-12 text-center text-sm text-stone-500">{t('common.loading')}</p>
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <div className="rounded-3xl border border-[#DFD5C9] bg-[#FBF8F4] py-16 text-center">
             <p className="text-sm text-stone-500">{t('gallery.empty')}</p>
           </div>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((item, idx) => (
-              <Reveal key={item.id} delay={(idx % 3) * 0.06}>
+              <Reveal key={item.id} delay={(idx % 3) * 0.05}>
                 <button
                   type="button"
                   onClick={() => setSelected(item)}

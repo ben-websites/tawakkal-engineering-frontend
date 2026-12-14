@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Mail, MapPin, Phone, ShieldCheck, UserCheck } from 'lucide-react';
+import { Mail, MapPin, Phone, UserCheck } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { useSite } from '../../context/SiteContext';
@@ -17,15 +17,13 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-[#DFD5C9] bg-[#141210] text-stone-300">
-      {/* Subtle architectural background photo texture */}
       <div
         className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.07]"
-        style={{ backgroundImage: "url('https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg')" }}
+        style={{ backgroundImage: "url('/images/hero-architecture.jpg')" }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand column — Uses the EXACT same official SVG logo as the Navbar */}
           <div className="lg:col-span-4">
             <BrandLogo surface="dark" imgClassName="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-stone-400">
@@ -39,7 +37,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               {t('footer.quickLinks')}
@@ -56,7 +53,10 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/owner" className="inline-flex items-center gap-1.5 text-amber-200/90 transition hover:text-white">
+                <Link
+                  to="/owner"
+                  className="inline-flex items-center gap-1.5 text-amber-200/90 transition hover:text-white"
+                >
                   <UserCheck className="h-3.5 w-3.5" />
                   <span>{lang === 'ur' ? 'بانی — شاکر نواز' : 'Shakir Nawaz'}</span>
                 </Link>
@@ -89,7 +89,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Divisions */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               {t('footer.divisions')}
@@ -111,7 +110,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
               {t('footer.contactInfo')}
@@ -149,19 +147,13 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-stone-400 sm:flex-row">
           <span>
             © {CURRENT_YEAR} {t('brand.name')}. {t('footer.rights')}
           </span>
-
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-1.5 text-stone-400 transition hover:text-sky-300"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>{lang === 'ur' ? 'اکاؤنٹ / ایڈمن لاگ ان' : 'Account & Admin Login'}</span>
-          </Link>
+          <span className="text-stone-500">
+            {t('brand.location')} · {t('brand.tagline')}
+          </span>
         </div>
       </div>
     </footer>

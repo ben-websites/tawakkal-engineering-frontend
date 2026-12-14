@@ -5,6 +5,7 @@ import { useSite } from '../../context/SiteContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
+import { QUALITY_CHECKPOINTS } from '../../data/engineeringDetails';
 import { usePageSeo } from '../../utils/seo';
 
 const CORE_VALUES = [
@@ -59,7 +60,7 @@ export function AboutPage() {
         titlePrimary={t('about.titlePrimary')}
         titleAccent={t('about.titleAccent')}
         subtitle={getLocalized(company?.aboutStatement, lang)}
-        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg"
+        backgroundImage="/images/hero-architecture.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.about') },
@@ -75,10 +76,10 @@ export function AboutPage() {
           </div>
         }
         metrics={[
-          { value: '04', label: lang === 'ur' ? 'انجینئرنگ شعبے' : 'Engineering Divisions' },
-          { value: 'Karachi', label: lang === 'ur' ? 'مرکزی آپریشنل مرکز' : 'Primary Service Region' },
-          { value: 'Turnkey', label: lang === 'ur' ? 'سول سے انرجی تک' : 'Civil to Solar Delivery' },
-          { value: 'EN / اردو', label: lang === 'ur' ? 'دو لسانی رابطہ' : 'Bilingual Client Support' },
+          { value: 'BOQ', label: lang === 'ur' ? 'واضح تحریری معاہدے' : 'Written Itemized Pricing' },
+          { value: 'Grade-60', label: lang === 'ur' ? 'مستند اسٹیل اور کنکریٹ' : 'Verified Structural Specs' },
+          { value: '04', label: lang === 'ur' ? 'ان-ہاؤس انجینئرنگ شعبے' : 'In-House Divisions' },
+          { value: 'Karachi', label: lang === 'ur' ? 'مفت سائٹ وزٹ' : 'Free On-Site Inspection' },
         ]}
       />
 
@@ -100,9 +101,13 @@ export function AboutPage() {
             </div>
 
             <div className="space-y-8 lg:col-span-8">
-              <p className="text-base leading-relaxed text-stone-700 sm:text-lg">
-                {getLocalized(company?.history, lang)}
-              </p>
+              <div className="space-y-4 text-base leading-relaxed text-stone-700 sm:text-lg">
+                {getLocalized(company?.history, lang)
+                  .split('\n\n')
+                  .map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+              </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="rounded-3xl border border-[#DFD5C9] bg-[#FBF8F4] p-7">
@@ -144,7 +149,7 @@ export function AboutPage() {
                   ) : (
                     <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center">
                       <img
-                        src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg"
+                        src="/images/commercial-building.jpg"
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover opacity-20"
                       />
@@ -211,7 +216,7 @@ export function AboutPage() {
       {/* Core Engineering Principles (Background Image Band) */}
       <section className="relative overflow-hidden bg-[#141210] py-20 text-white">
         <img
-          src="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg"
+          src="/images/petrol-pump.jpg"
           alt="Engineering Execution"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-18"
         />
@@ -250,6 +255,41 @@ export function AboutPage() {
             })}
           </div>
         </div>
+      </section>
+
+      {/* 5-Stage Quality & Material Inspection Checkpoints */}
+      <section className="mx-auto max-w-7xl border-t border-[#DFD5C9] px-5 py-20 sm:px-8">
+        <Reveal>
+          <div className="mb-10 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#6E4F37]">
+              {lang === 'ur' ? 'سائٹ کوالٹی کنٹرول' : '5-Stage On-Site Quality Verification'}
+            </span>
+            <h2 className="mt-2 text-3xl font-bold text-[#101E2B] sm:text-4xl">
+              {lang === 'ur'
+                ? 'ہر مرحلے پر انجینئرنگ معائنہ اور تصدیق'
+                : 'Mandatory Technical Checkpoints Before Every Milestone'}
+            </h2>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {QUALITY_CHECKPOINTS.map((cp) => (
+              <div
+                key={cp.step}
+                className="rounded-2xl border border-[#DFD5C9] bg-[#FBF8F4] p-5"
+              >
+                <span className="text-xs font-extrabold tracking-[0.2em] text-[#0167C1]">
+                  {cp.step}
+                </span>
+                <h3 className="mt-2.5 text-sm font-bold text-[#101E2B]">
+                  {getLocalized(cp.title, lang)}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-stone-600">
+                  {getLocalized(cp.detail, lang)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Four Main Divisions Detailed Grid */}

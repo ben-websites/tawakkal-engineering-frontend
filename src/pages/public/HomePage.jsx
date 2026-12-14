@@ -2,34 +2,80 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Compass, HardHat, ShieldCheck, Zap } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Compass,
+  HardHat,
+  MapPin,
+  ShieldCheck,
+  XCircle,
+  Zap,
+} from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { Reveal } from '../../components/ui/MotionPrimitives';
 import { ArchitecturalNotch } from '../../components/ui/ArchitecturalNotch';
+import { EstimatorSection } from '../../components/sections/EstimatorSection';
+import { FaqSection } from '../../components/sections/FaqSection';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
 import { usePageSeo } from '../../utils/seo';
 
 const HERO_SLIDES = [
   {
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188792/tawakkal-engineering/site/hero-architecture.jpg',
-    labelEn: 'Civil & Commercial Construction',
-    labelUr: 'سول اور کمرشل تعمیرات',
+    image: '/images/hero-architecture.jpg',
+    labelEn: 'Turnkey Civil & Commercial Construction',
+    labelUr: 'ٹرن کی سول اور کمرشل تعمیرات',
+    descEn: 'Grade-60 RCC grey structures, residential villas, apartment flats, and commercial plazas under written itemized BOQ contracts.',
+    descUr: 'گریڈ-60 آر سی سی گرے اسٹرکچر، رہائشی ولاز، فلیٹس اور کمرشل عمارتیں تحریری BOQ معاہدوں کے ساتھ۔',
   },
   {
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg',
+    image: '/images/petrol-pump.jpg',
     labelEn: 'Petrol Pump Construction & Calibration',
     labelUr: 'پیٹرول پمپ کی تعمیر و کیلیبریشن',
+    descEn: 'Waterproofed RCC underground tank pits, steel canopy foundations, rigid forecourt paving, and volumetric fuel dispenser calibration.',
+    descUr: 'واٹر پروفڈ آر سی سی انڈر گراؤنڈ ٹینک پٹس، کینوپی فاؤنڈیشنز، کنکریٹ فورکورٹ اور درست فیول ڈسپنسر کیلیبریشن۔',
   },
   {
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188736/tawakkal-engineering/site/electrical-engineering.jpg',
-    labelEn: 'Electrical Engineering Systems',
-    labelUr: 'الیکٹریکل انجینئرنگ سسٹمز',
+    image: '/images/electrical-engineering.jpg',
+    labelEn: 'Electrical Engineering & Switchgear',
+    labelUr: 'الیکٹریکل انجینئرنگ اور سوئچ گیئر',
+    descEn: '400A+ Main Distribution Boards (MDB), solid copper busbars, ATS generator changeover, balanced phases, and dedicated copper earthing.',
+    descUr: 'ایم ڈی بی پینلز، کاپر بس بارز، اے ٹی ایس جنریٹر چینج اوور، تھری فیز لوڈ بیلنسنگ اور مخصوص کاپر ارتھنگ۔',
   },
   {
-    image: 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188802/tawakkal-engineering/site/solar-energy.jpg',
-    labelEn: 'Solar Energy Solutions',
-    labelUr: 'سولر انرجی سولیوشنز',
+    image: '/images/solar-energy.jpg',
+    labelEn: 'Solar Energy & Easy Installment Plans',
+    labelUr: 'سولر انرجی اور آسان اقساط کے منصوبے',
+    descEn: 'Coastal-grade galvanized elevated solar structures, Tier-1 panels, hybrid lithium systems, and flexible Karachi installment plans.',
+    descUr: 'زنگ سے محفوظ گیلوانائزڈ ایلیویٹڈ اسٹرکچر، ٹائر-1 سولر پینلز، ہائبرڈ بیٹری سسٹمز اور آسان اقساط کی سہولت۔',
+  },
+];
+
+const HERO_TRUST_PILLARS = [
+  {
+    valueEn: 'Fixed BOQ',
+    valueUr: 'تحریری BOQ',
+    labelEn: 'Written itemized scope & transparent rates',
+    labelUr: 'واضح تحریری تخمینہ اور شفاف نرخ',
+  },
+  {
+    valueEn: 'Grade-60',
+    valueUr: 'گریڈ-60 اسٹیل',
+    labelEn: 'Verified steel, 1:2:4 RCC mix & curing',
+    labelUr: 'مستند سریا، 1:2:4 کنکریٹ اور مکمل کیورنگ',
+  },
+  {
+    valueEn: '04 Divisions',
+    valueUr: '04 انجینئرنگ شعبے',
+    labelEn: 'Civil, Calibration, Electrical & Solar in-house',
+    labelUr: 'سول، کیلیبریشن، الیکٹریکل اور سولر ایک چھت تلے',
+  },
+  {
+    valueEn: 'Free Site Visit',
+    valueUr: 'مفت سائٹ سروے',
+    labelEn: 'On-site technical assessment across Karachi',
+    labelUr: 'کراچی بھر میں سائٹ معائنہ اور تخمینہ',
   },
 ];
 
@@ -37,34 +83,34 @@ const WORKFLOW_STEPS = [
   {
     num: '01',
     icon: Compass,
-    titleEn: 'Site Survey & Technical Assessment',
+    titleEn: 'On-Site Survey & Feasibility',
     titleUr: 'سائٹ سروے اور تکنیکی جائزہ',
-    descEn: 'On-site inspection across Karachi to evaluate structural, electrical, calibration, or rooftop solar requirements.',
-    descUr: 'کراچی بھر میں سائٹ کا معائنہ تاکہ سول، الیکٹریکل، کیلیبریشن یا سولر ضروریات کا درست اندازہ لگایا جا سکے۔',
+    descEn: 'Physical plot, station, or roof inspection across Karachi to assess soil, structural load, electrical demand, or solar shadow profile.',
+    descUr: 'کراچی بھر میں پلاٹ، اسٹیشن یا چھت کا عملی معائنہ تاکہ سول، الیکٹریکل، کیلیبریشن یا سولر ضروریات کا درست اندازہ ہو۔',
   },
   {
     num: '02',
     icon: HardHat,
-    titleEn: 'Engineering Scope & Transparent Planning',
-    titleUr: 'انجینئرنگ منصوبہ بندی اور شفاف تخمینہ',
-    descEn: 'Structured bills of quantities, practical timelines, and clear material specifications before mobilization.',
-    descUr: 'کام شروع کرنے سے پہلے واضح شیڈول، شفاف تخمینہ اور معیاری میٹیریل کی تفصیلات۔',
+    titleEn: 'Itemized Written BOQ & Schedule',
+    titleUr: 'تحریری BOQ اور واضح شیڈول',
+    descEn: 'Detailed material specifications, milestone payment plan, and fixed engineering scope signed before mobilization — zero verbal guesswork.',
+    descUr: 'کام شروع کرنے سے پہلے میٹیریل کی تفصیل، مرحلہ وار ادائیگی اور واضح معاہدہ — کوئی پوشیدہ اخراجات نہیں۔',
   },
   {
     num: '03',
     icon: Zap,
-    titleEn: 'Disciplined Multi-Division Execution',
-    titleUr: 'منظم اور معیاری عملدرآمد',
-    descEn: 'Coordinated civil, technical calibration, electrical, and solar installation teams supervised by site engineers.',
-    descUr: 'سائٹ انجینئرز کی نگرانی میں سول، کیلیبریشن، الیکٹریکل اور سولر ٹیموں کا مربوط کام۔',
+    titleEn: 'Supervised Multi-Trade Execution',
+    titleUr: 'نگرانی کے تحت مربوط عملدرآمد',
+    descEn: 'Grade-60 reinforcement checks, vibrated RCC casting, precision fuel calibration, labeled switchgear, and galvanized solar installation.',
+    descUr: 'گریڈ-60 سریے کی جانچ، وائبریٹڈ کنکریٹ، فیول کیلیبریشن، لیبل شدہ سوئچ گیئر اور مضبوط سولر انسٹالیشن۔',
   },
   {
     num: '04',
     icon: ShieldCheck,
-    titleEn: 'Testing, Commissioning & Support',
-    titleUr: 'ٹیسٹنگ، کمیشننگ اور مستقل معاونت',
-    descEn: 'Thorough safety testing, accuracy verification, clean site handover, and dependable ongoing maintenance.',
-    descUr: 'مکمل سیفٹی ٹیسٹنگ، درستگی کی تصدیق، صاف حوالگی اور بعد از تکمیل تکنیکی معاونت۔',
+    titleEn: 'Testing, Handover & Support',
+    titleUr: 'ٹیسٹنگ، حوالگی اور مستقل معاونت',
+    descEn: 'Curing sign-off, insulation & earth resistance verification, dispenser accuracy checks, clean handover, and reliable after-sales support.',
+    descUr: 'مکمل سیفٹی ٹیسٹنگ، ارتھنگ و کیلیبریشن تصدیق، صاف حوالگی اور تکمیل کے بعد قابلِ اعتماد معاونت۔',
   },
 ];
 
@@ -100,12 +146,14 @@ export function HomePage() {
   const featuredServices = services.slice(0, 4);
   const previewTeam = team.slice(0, 4);
   const divisionEntries = Object.entries(SERVICE_DIVISION_META);
+  const comparisonRows = company?.comparisonRows || [];
+  const karachiZones = company?.karachiZones || [];
 
   return (
     <div className="bg-[#F6F1EB]">
-      {/* 1. ARCHITECTURAL HERO SECTION */}
+      {/* 1. ARCHITECTURAL HERO SECTION — Rich, balanced & high-credibility */}
       <section className="relative w-full overflow-hidden bg-[#141210]">
-        <div className="relative h-[90vh] min-h-[620px] max-h-[840px] w-full">
+        <div className="relative min-h-[700px] w-full lg:min-h-[760px]">
           {HERO_SLIDES.map((slide, idx) => (
             <div
               key={slide.image}
@@ -122,33 +170,37 @@ export function HomePage() {
           ))}
 
           {/* Rich architectural warm espresso + navy gradient scrim */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#091622]/75 via-[#1C1612]/35 to-[#091622]/90" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#091622]/80 via-transparent to-[#2A1E15]/50 rtl:bg-gradient-to-l" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#091622]/80 via-[#161310]/50 to-[#091622]/92" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#091622]/85 via-[#091622]/35 to-[#1F1711]/55 rtl:bg-gradient-to-l" />
 
           {/* Hero Foreground Content */}
-          <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-5 pb-20 pt-32 sm:px-8 sm:pt-36">
-            {/* Upper-left clean borderless editorial caption */}
+          <div className="relative z-10 mx-auto flex min-h-[700px] max-w-7xl flex-col justify-between gap-10 px-5 pb-20 pt-36 sm:px-8 sm:pt-40 lg:min-h-[760px]">
+            {/* Top Editorial Bar: Location & Value Proposition */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-xs sm:max-w-sm"
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5"
             >
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-300">
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                <span>{t('brand.location')}</span>
+                <span>
+                  {lang === 'ur'
+                    ? 'کراچی، پاکستان · سول · پیٹرول پمپس · الیکٹریکل · سولر'
+                    : 'Karachi, Pakistan · Civil · Petrol Pumps · Electrical · Solar'}
+                </span>
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-white/85">
-                {t('hero.kicker')}
+              <p className="text-xs font-medium text-white/75">
+                {t('brand.tagline')}
               </p>
             </motion.div>
 
-            {/* Lower Split Row: Welcoming Display Headline + CTA on Left, Clean Editorial Copy on Right */}
+            {/* Center Split Composition: Commanding Welcome Headline + Active Division Focus */}
             <div className="grid items-end gap-10 lg:grid-cols-12">
               <motion.div
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:col-span-7"
               >
                 <p className="mb-2 inline-flex items-center gap-2.5 text-lg font-medium tracking-wide text-sky-200 sm:text-2xl">
@@ -159,38 +211,73 @@ export function HomePage() {
                   <span className="block">
                     {lang === 'ur' ? 'توکل' : 'Tawakkal'}
                   </span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <span className="font-editorial-italic text-6xl font-normal text-sky-100 sm:text-7xl md:text-[84px]">
-                      {lang === 'ur' ? 'انجینئرنگ۔' : 'Engineering.'}
-                    </span>
-                    <PillButton to="/contact" variant="glass" size="md">
-                      {t('hero.cta')}
-                    </PillButton>
+                  <span className="font-editorial-italic block text-6xl font-normal text-sky-100 sm:text-7xl md:text-[84px]">
+                    {lang === 'ur' ? 'انجینئرنگ۔' : 'Engineering.'}
                   </span>
                 </h1>
+
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+                  {getLocalized(company?.heroSubtitle, lang)}
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <PillButton to="/contact" variant="primary" size="md">
+                    {lang === 'ur' ? 'مفت سائٹ وزٹ اور تخمینہ بک کریں' : 'Book Free Site Visit & Quote'}
+                  </PillButton>
+                  <PillButton to="/services" variant="glass" size="md">
+                    {t('hero.explore')}
+                  </PillButton>
+                </div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-5 lg:pb-2 lg:text-end"
+                transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:col-span-5 lg:pb-1 lg:text-end"
               >
-                <div className="inline-block max-w-sm border-s-2 border-sky-400/75 ps-4 text-start">
-                  <h2 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                <div className="inline-block max-w-sm border-s-2 border-sky-400/80 ps-5 text-start">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">
+                    {`0${activeSlide + 1} / 0${HERO_SLIDES.length}`}
+                  </span>
+                  <h2 className="mt-1 text-xl font-bold leading-snug text-white sm:text-2xl">
                     {lang === 'ur'
                       ? HERO_SLIDES[activeSlide].labelUr
                       : HERO_SLIDES[activeSlide].labelEn}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-sm">
-                    {t('hero.rightDesc')}
+                  <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
+                    {lang === 'ur'
+                      ? HERO_SLIDES[activeSlide].descUr
+                      : HERO_SLIDES[activeSlide].descEn}
                   </p>
                 </div>
               </motion.div>
             </div>
+
+            {/* Bottom Credibility Strip anchored cleanly inside Hero */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-2 gap-3 border-t border-white/15 pt-6 sm:grid-cols-4"
+            >
+              {HERO_TRUST_PILLARS.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3.5 backdrop-blur-md transition hover:bg-white/[0.11]"
+                >
+                  <div className="text-base font-extrabold tracking-tight text-white sm:text-lg">
+                    {lang === 'ur' ? item.valueUr : item.valueEn}
+                  </div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-white/75">
+                    {lang === 'ur' ? item.labelUr : item.labelEn}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </div>
 
-          {/* Signature Bottom-Center Warm Curved Cutout Notch (Smooth SVG fillets, zero spikes) */}
+          {/* Signature Bottom-Center Warm Curved Cutout Notch with Slide Dots */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
             <ArchitecturalNotch
               position="bottom"
@@ -226,8 +313,8 @@ export function HomePage() {
               </span>
               <p className="mt-4 max-w-xs text-xs leading-relaxed text-stone-600">
                 {lang === 'ur'
-                  ? 'کراچی، پاکستان میں تعمیرات، پیٹرول پمپ کیلیبریشن، الیکٹریکل اور سولر انرجی کی جامع خدمات۔'
-                  : 'Unified civil construction, petrol station calibration, electrical installations, and solar power under accountable Karachi leadership.'}
+                  ? 'کراچی، پاکستان میں تحریری BOQ، معیاری میٹیریل اور انجینئرنگ نگرانی کے ساتھ تعمیرات، پیٹرول پمپ کیلیبریشن، الیکٹریکل اور سولر خدمات۔'
+                  : 'Delivering turnkey civil builds, petrol station works & calibration, switchgear electrical, and solar systems in Karachi under written itemized BOQs.'}
               </p>
               <div className="mt-6">
                 <Link
@@ -245,7 +332,6 @@ export function HomePage() {
                 {getLocalized(company?.aboutStatement, lang)}
               </p>
 
-              {/* Honest Capability Pillars */}
               {Array.isArray(company?.highlights) && company.highlights.length > 0 && (
                 <div className="mt-12 grid grid-cols-2 gap-6 border-t border-[#DFD5C9] pt-8 sm:grid-cols-4">
                   {company.highlights.map((item, idx) => (
@@ -267,6 +353,9 @@ export function HomePage() {
           </div>
         </Reveal>
       </section>
+
+      {/* 2B. INTERACTIVE KARACHI CONSTRUCTION, SOLAR & TECHNICAL ESTIMATOR */}
+      <EstimatorSection />
 
       {/* 3. RECENT PROJECTS — 3-COLUMN EDITORIAL SHOWCASE */}
       <section className="border-t border-[#DFD5C9] bg-[#EDE5DC]/55 py-20 lg:py-24">
@@ -300,12 +389,12 @@ export function HomePage() {
                 <Link to={`/projects/${project.slug}`} className="group block">
                   <div className="relative aspect-[4/4.1] w-full overflow-hidden rounded-2xl bg-[#DFD5C9] shadow-sm">
                     <img
-                      src={project.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
+                      src={project.coverImage || '/images/commercial-building.jpg'}
                       alt={getLocalized(project.title, lang)}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#091622]/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#091622]/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                     <span className="absolute bottom-4 end-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-[#FBF8F4] text-[#091622] opacity-0 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
@@ -318,7 +407,12 @@ export function HomePage() {
                     <h3 className="mt-1.5 text-lg font-bold text-[#101E2B] transition-colors group-hover:text-[#0167C1]">
                       {getLocalized(project.title, lang)}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-stone-600">
+                    {project.scale && (
+                      <p className="mt-1 text-[11px] font-semibold text-[#0167C1]">
+                        {project.scale}
+                      </p>
+                    )}
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-stone-600">
                       {getLocalized(project.shortDescription, lang)}
                     </p>
                   </div>
@@ -329,7 +423,76 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. LEADERSHIP & TEAM INTERACTIVE LIST (Spotlighting Founder Shakir Nawaz) */}
+      {/* 4. WHY TAWAKKAL ENGINEERING VS TRADITIONAL LOCAL CONTRACTORS (THEKEDARS) */}
+      {comparisonRows.length > 0 && (
+        <section className="mx-auto max-w-7xl border-t border-[#DFD5C9] px-5 py-20 sm:px-8 lg:py-24">
+          <Reveal>
+            <div className="grid items-end gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#6E4F37]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0167C1]" />
+                  {lang === 'ur' ? 'مستند انجینئرنگ معیار' : 'Institutional Engineering Standards'}
+                </span>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#101E2B] sm:text-4xl">
+                  {lang === 'ur'
+                    ? 'روایتی ٹھیکیدار کے بجائے توکل انجینئرنگ کیوں؟'
+                    : 'Why Choose Tawakkal Engineering Over Local Contractors?'}
+                </h2>
+              </div>
+              <div className="lg:col-span-6">
+                <p className="text-sm leading-relaxed text-stone-600">
+                  {lang === 'ur'
+                    ? 'تحریری معاہدے، تصدیق شدہ میٹیریل اور مرحلہ وار نگرانی آپ کی سرمایہ کاری کو غیر متوقع اخراجات اور کمزور تعمیرات سے محفوظ رکھتی ہے۔'
+                    : 'Written itemized BOQ contracts, verified Grade-60 materials, and milestone-based inspections protect your investment from surprise rate hikes and structural shortcuts.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-10 overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#FBF8F4] shadow-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[680px] text-start text-sm">
+                  <thead>
+                    <tr className="border-b border-[#DFD5C9] bg-[#EDE5DC]/80 text-xs font-bold uppercase tracking-wider">
+                      <th className="px-6 py-4 text-start text-[#6E4F37]">
+                        {lang === 'ur' ? 'اہم پہلو' : 'Key Factor'}
+                      </th>
+                      <th className="px-6 py-4 text-start text-[#0167C1]">
+                        {lang === 'ur' ? 'توکل انجینئرنگ (انجینئرز)' : 'Tawakkal Engineering'}
+                      </th>
+                      <th className="px-6 py-4 text-start text-stone-500">
+                        {lang === 'ur' ? 'روایتی ٹھیکیدار / مستری' : 'Traditional Local Contractor / Thekedar'}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E7DED3]">
+                    {comparisonRows.map((row, idx) => (
+                      <tr key={idx} className="transition hover:bg-[#F6F1EB]/70">
+                        <td className="px-6 py-4 font-bold text-[#101E2B]">
+                          {getLocalized(row.factor, lang)}
+                        </td>
+                        <td className="px-6 py-4 text-stone-700">
+                          <span className="flex items-start gap-2.5">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                            <span>{getLocalized(row.tawakkal, lang)}</span>
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 text-stone-500">
+                          <span className="flex items-start gap-2.5">
+                            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                            <span>{getLocalized(row.thekedar, lang)}</span>
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      {/* 5. LEADERSHIP & TEAM INTERACTIVE LIST (Spotlighting Founder Shakir Nawaz) */}
       {previewTeam.length > 0 && (
         <section className="mx-auto max-w-7xl border-t border-[#DFD5C9] px-5 py-20 sm:px-8 lg:py-24">
           <Reveal>
@@ -441,18 +604,17 @@ export function HomePage() {
         </section>
       )}
 
-      {/* 5. SERVICE DIVISIONS FULL-WIDTH ARCHITECTURAL BANNER */}
+      {/* 6. SERVICE DIVISIONS FULL-WIDTH ARCHITECTURAL BANNER */}
       <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-[#141210] shadow-lg">
             <img
-              src={SERVICE_DIVISION_META[activeDivision]?.image || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188795/tawakkal-engineering/site/petrol-pump.jpg'}
+              src={SERVICE_DIVISION_META[activeDivision]?.image || '/images/petrol-pump.jpg'}
               alt="Tawakkal Engineering Divisions"
               className="h-[460px] w-full object-cover transition-all duration-700 sm:h-[490px]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#091622]/92 via-[#1A1410]/55 to-[#091622]/45" />
 
-            {/* Top smooth curved notch */}
             <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
               <ArchitecturalNotch position="top" size="sm" fill="#F6F1EB" className="w-44" />
             </div>
@@ -504,7 +666,6 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Bottom smooth curved notch */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
               <ArchitecturalNotch position="bottom" size="sm" fill="#F6F1EB" className="w-44" />
             </div>
@@ -512,7 +673,7 @@ export function HomePage() {
         </Reveal>
       </section>
 
-      {/* 6. CORE ENGINEERING SERVICES — EDITORIAL SPLIT ROWS */}
+      {/* 7. CORE ENGINEERING SERVICES — EDITORIAL SPLIT ROWS */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
         <Reveal>
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
@@ -563,7 +724,7 @@ export function HomePage() {
                     className="group block overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]"
                   >
                     <img
-                      src={service.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
+                      src={service.coverImage || '/images/commercial-building.jpg'}
                       alt={getLocalized(service.title, lang)}
                       loading="lazy"
                       className="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-76"
@@ -576,11 +737,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. HOW WE WORK — ARCHITECTURAL PROCESS BAND WITH SUBTLE BACKGROUND PHOTOGRAPHY */}
+      {/* 8. EXECUTION PROCESS BAND WITH SUBTLE BACKGROUND PHOTOGRAPHY */}
       <section className="relative overflow-hidden border-y border-[#DFD5C9] bg-[#161310] py-20 text-white">
         <div
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: "url('https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg')" }}
+          style={{ backgroundImage: "url('/images/commercial-building.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#091622]/92 via-[#18130F]/88 to-[#091622]/92" />
 
@@ -589,12 +750,12 @@ export function HomePage() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                {lang === 'ur' ? 'ہمارا طریقہ کار' : 'Execution Discipline'}
+                {lang === 'ur' ? 'ہمارا طریقہ کار' : 'Milestone Execution Process'}
               </span>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {lang === 'ur'
-                  ? 'ابتدائی سروے سے تکمیل تک پیشہ ورانہ معیار'
-                  : 'From Initial Site Survey to Clean Handover'}
+                  ? 'ابتدائی سائٹ سروے سے شفاف حوالگی تک'
+                  : 'From Free Site Survey & BOQ to Clean Handover'}
               </h2>
             </div>
           </Reveal>
@@ -625,7 +786,45 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. CONSULTATION CTA BAND */}
+      {/* 9. KARACHI SERVICE CORRIDORS */}
+      {karachiZones.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
+          <Reveal>
+            <div className="mb-10 max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#6E4F37]">
+                <MapPin className="h-3.5 w-3.5 text-[#0167C1]" />
+                {lang === 'ur' ? 'کراچی بھر میں سروس نیٹ ورک' : 'Active Service Coverage Across Karachi'}
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101E2B]">
+                {lang === 'ur'
+                  ? 'رہائشی سوسائٹیز، شاہراہوں اور صنعتی زونز میں خدمات'
+                  : 'Serving Residential Societies, Highways & Industrial Corridors'}
+              </h2>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {karachiZones.map((zone, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-[#DFD5C9] bg-[#FBF8F4] p-6 transition hover:border-[#0167C1]/45"
+                >
+                  <h3 className="text-base font-bold text-[#101E2B]">
+                    {getLocalized(zone.name, lang)}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-stone-600">
+                    {getLocalized(zone.focus, lang)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      {/* 9B. CLIENT FAQS */}
+      <FaqSection />
+
+      {/* 10. CONSULTATION CTA BAND */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#FBF8F4] px-8 py-12 shadow-sm sm:px-14 lg:flex lg:items-center lg:justify-between">
@@ -639,7 +838,9 @@ export function HomePage() {
                 <span>{t('brand.location')}</span>
               </div>
               <h2 className="text-2xl font-bold tracking-tight text-[#101E2B] sm:text-3xl">
-                {t('home.ctaTitle')}
+                {lang === 'ur'
+                  ? 'اپنے پلاٹ، پیٹرول پمپ یا سولر سسٹم کے مفت معائنہ اور BOQ کے لیے رابطہ کریں'
+                  : 'Book a Free On-Site Inspection & Itemized BOQ Quote in Karachi'}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
                 {t('home.ctaDesc')}

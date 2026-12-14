@@ -41,7 +41,7 @@ export function ProjectsPage() {
         titlePrimary={t('projects.titlePrimary')}
         titleAccent={t('projects.titleAccent')}
         subtitle={t('projects.subtitle')}
-        backgroundImage="https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg"
+        backgroundImage="/images/commercial-building.jpg"
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.projects') },
@@ -120,7 +120,7 @@ export function ProjectsPage() {
                   >
                     <div className="relative aspect-[4/3.6] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm">
                       <img
-                        src={project.coverImage || 'https://res.cloudinary.com/da8mvgjvl/image/upload/f_auto,q_auto/v1797188733/tawakkal-engineering/site/commercial-building.jpg'}
+                        src={project.coverImage || '/images/commercial-building.jpg'}
                         alt={getLocalized(project.title, lang)}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -150,6 +150,11 @@ export function ProjectsPage() {
                       <h2 className="mt-1.5 text-lg font-bold text-[#101E2B] transition-colors group-hover:text-[#0167C1]">
                         {getLocalized(project.title, lang)}
                       </h2>
+                      {project.scale && (
+                        <p className="mt-1 text-[11px] font-semibold text-[#0167C1]">
+                          {project.scale}
+                        </p>
+                      )}
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-stone-600">
                         {getLocalized(project.shortDescription, lang)}
                       </p>
