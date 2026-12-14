@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { auth } from './firebase';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://tawakkal-backend.vercel.app/api';
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
