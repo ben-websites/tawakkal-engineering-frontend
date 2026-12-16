@@ -19,36 +19,37 @@ import { ArchitecturalNotch } from '../../components/ui/ArchitecturalNotch';
 import { EstimatorSection } from '../../components/sections/EstimatorSection';
 import { FaqSection } from '../../components/sections/FaqSection';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 const HERO_SLIDES = [
   {
-    image: '/images/hero-architecture.jpg',
-    labelEn: 'Turnkey Civil & Commercial Construction',
-    labelUr: 'ٹرن کی سول اور کمرشل تعمیرات',
-    descEn: 'Grade-60 RCC grey structures, residential villas, apartment flats, and commercial plazas under written itemized BOQ contracts.',
-    descUr: 'گریڈ-60 آر سی سی گرے اسٹرکچر، رہائشی ولاز، فلیٹس اور کمرشل عمارتیں تحریری BOQ معاہدوں کے ساتھ۔',
+    image: cloudinarySitePhoto('petrol-taj-arafat-night'),
+    labelEn: 'TAJ GASOLINE — Taj Arafat 131 Turnkey Petrol Station',
+    labelUr: 'تاج گیسولین — تاج عرفات 131 ٹرن کی پیٹرول اسٹیشن',
+    descEn: 'Complete OMC petrol station built by Tawakkal Engineering Company: double-mesh RCC tank pits, steel V-column canopy, glass sales mart, car wash & rooftop solar.',
+    descUr: 'توکل انجینئرنگ کمپنی کا مکمل شدہ ٹرن کی پیٹرول اسٹیشن: ڈبل میش آر سی سی ٹینک پٹ، اسٹیل وی-کالم کینوپی، گلاس سیلز مارٹ، کار واش اور روف ٹاپ سولر۔',
   },
   {
-    image: '/images/petrol-pump.jpg',
-    labelEn: 'Petrol Pump Construction & Calibration',
-    labelUr: 'پیٹرول پمپ کی تعمیر و کیلیبریشن',
-    descEn: 'Waterproofed RCC underground tank pits, steel canopy foundations, rigid forecourt paving, and volumetric fuel dispenser calibration.',
-    descUr: 'واٹر پروفڈ آر سی سی انڈر گراؤنڈ ٹینک پٹس، کینوپی فاؤنڈیشنز، کنکریٹ فورکورٹ اور درست فیول ڈسپنسر کیلیبریشن۔',
+    image: cloudinarySitePhoto('petrol-sales-mart-solar'),
+    labelEn: 'Commercial Architecture, Glass Marts & Rooftop Solar',
+    labelUr: 'کمرشل آرکیٹیکچر، گلاس مارٹس اور روف ٹاپ سولر',
+    descEn: 'Modern ACP-cladded commercial buildings, Karachi residences & G+3 flats built with concrete cube testing, bitumen waterproofing, and itemized BOQs.',
+    descUr: 'جدید اے سی پی کمرشل عمارتیں، کراچی کے رہائشی مکانات اور G+3 فلیٹس — کنکریٹ کیوب ٹیسٹنگ، بٹومین واٹر پروفنگ اور تحریری BOQ کے ساتھ۔',
   },
   {
-    image: '/images/electrical-engineering.jpg',
-    labelEn: 'Electrical Engineering & Switchgear',
-    labelUr: 'الیکٹریکل انجینئرنگ اور سوئچ گیئر',
-    descEn: '400A+ Main Distribution Boards (MDB), solid copper busbars, ATS generator changeover, balanced phases, and dedicated copper earthing.',
-    descUr: 'ایم ڈی بی پینلز، کاپر بس بارز، اے ٹی ایس جنریٹر چینج اوور، تھری فیز لوڈ بیلنسنگ اور مخصوص کاپر ارتھنگ۔',
+    image: cloudinarySitePhoto('solar-elevated-array-wide'),
+    labelEn: 'Elevated Bifacial Solar & Inverex LiFePO4 Power Rooms',
+    labelUr: 'ایلیویٹڈ بائی فیشل سولر اور انوریکس لیتھیم پاور رومز',
+    descEn: 'Wind-braced heavy-steel elevated solar structures paired with multi-inverter Inverex hybrid systems, Green Lithium LiFePO4 banks & flexible installments.',
+    descUr: 'مضبوط ایلیویٹڈ اسٹیل سولر اسٹرکچرز، انوریکس ہائبرڈ انورٹرز، گرین لیتھیم بیٹری بینکس اور کراچی کے لیے آسان اقساط کی سہولت۔',
   },
   {
-    image: '/images/solar-energy.jpg',
-    labelEn: 'Solar Energy & Easy Installment Plans',
-    labelUr: 'سولر انرجی اور آسان اقساط کے منصوبے',
-    descEn: 'Coastal-grade galvanized elevated solar structures, Tier-1 panels, hybrid lithium systems, and flexible Karachi installment plans.',
-    descUr: 'زنگ سے محفوظ گیلوانائزڈ ایلیویٹڈ اسٹرکچر، ٹائر-1 سولر پینلز، ہائبرڈ بیٹری سسٹمز اور آسان اقساط کی سہولت۔',
+    image: cloudinarySitePhoto('building-northern-rcc-columns'),
+    labelEn: 'Multi-Storey RCC, Roads & Sewerage Across Pakistan',
+    labelUr: 'پاکستان بھر میں ملٹی اسٹوری آر سی سی، روڈز اور سیوریج',
+    descEn: 'Heavy civil infrastructure, housing society roads & RCC sewerage mains in Sindh alongside seismic-grade multi-storey RCC construction in Northern Pakistan.',
+    descUr: 'سندھ میں ہاؤسنگ سوسائٹی روڈز و سیوریج انفراسٹرکچر اور شمالی پاکستان میں زلزلہ پروف ملٹی اسٹوری آر سی سی تعمیرات۔',
   },
 ];
 
@@ -325,6 +326,27 @@ export function HomePage() {
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
+
+              <div className="mt-7 overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm">
+                <div className="relative aspect-[4/2.9] overflow-hidden">
+                  <img
+                    src={cloudinarySitePhoto('team-site-layout-supervision')}
+                    alt={lang === 'ur' ? 'کراچی سائٹ انجینئرنگ ٹیم' : 'Tawakkal Engineering On-Site PPE Supervision'}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#091622]/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 start-3 end-3 flex items-center justify-between gap-2 text-[11px] font-semibold text-white">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                      {lang === 'ur' ? 'سائٹ انجینئرنگ اور پی پی ای نگرانی' : 'On-Site PPE & Layout Supervision'}
+                    </span>
+                    <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] backdrop-blur-xs">
+                      Karachi
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-8">
@@ -389,7 +411,7 @@ export function HomePage() {
                 <Link to={`/projects/${project.slug}`} className="group block">
                   <div className="relative aspect-[4/4.1] w-full overflow-hidden rounded-2xl bg-[#DFD5C9] shadow-sm">
                     <img
-                      src={project.coverImage || '/images/commercial-building.jpg'}
+                      src={project.coverImage || cloudinarySitePhoto('petrol-taj-arafat-night')}
                       alt={getLocalized(project.title, lang)}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -609,7 +631,7 @@ export function HomePage() {
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-[#141210] shadow-lg">
             <img
-              src={SERVICE_DIVISION_META[activeDivision]?.image || '/images/petrol-pump.jpg'}
+              src={SERVICE_DIVISION_META[activeDivision]?.image || cloudinarySitePhoto('petrol-taj-arafat-night')}
               alt="Tawakkal Engineering Divisions"
               className="h-[460px] w-full object-cover transition-all duration-700 sm:h-[490px]"
             />
@@ -724,7 +746,7 @@ export function HomePage() {
                     className="group block overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]"
                   >
                     <img
-                      src={service.coverImage || '/images/commercial-building.jpg'}
+                      src={service.coverImage || cloudinarySitePhoto('petrol-sales-mart-solar')}
                       alt={getLocalized(service.title, lang)}
                       loading="lazy"
                       className="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-76"
@@ -737,13 +759,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. EXECUTION PROCESS BAND WITH SUBTLE BACKGROUND PHOTOGRAPHY */}
-      <section className="relative overflow-hidden border-y border-[#DFD5C9] bg-[#161310] py-20 text-white">
+      {/* 8. EXECUTION PROCESS BAND WITH RELATABLE REAL SITE BACKGROUND PHOTOGRAPHY */}
+      <section className="relative overflow-hidden border-y border-[#DFD5C9] bg-[#141210] py-20 text-white">
         <div
-          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: "url('/images/commercial-building.jpg')" }}
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-45"
+          style={{ backgroundImage: `url('${cloudinarySitePhoto('petrol-taj-forecourt-day')}')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#091622]/92 via-[#18130F]/88 to-[#091622]/92" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#091622]/82 via-[#18130F]/70 to-[#091622]/82" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>

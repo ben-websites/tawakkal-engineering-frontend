@@ -8,6 +8,7 @@ import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { EstimatorSection } from '../../components/sections/EstimatorSection';
 import { FaqSection } from '../../components/sections/FaqSection';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 export function ServicesPage() {
@@ -48,7 +49,7 @@ export function ServicesPage() {
   const heroBg =
     selectedDivision !== 'all' && SERVICE_DIVISION_META[selectedDivision]?.image
       ? SERVICE_DIVISION_META[selectedDivision].image
-      : '/images/petrol-pump.jpg';
+      : cloudinarySitePhoto('petrol-taj-arafat-night');
 
   return (
     <div className="bg-[#F6F1EB]">
@@ -155,7 +156,7 @@ export function ServicesPage() {
                       className="group block overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm"
                     >
                       <img
-                        src={service.coverImage || divMeta?.image || '/images/commercial-building.jpg'}
+                        src={service.coverImage || divMeta?.image || cloudinarySitePhoto('petrol-sales-mart-solar')}
                         alt={getLocalized(service.title, lang)}
                         loading="lazy"
                         className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-84"

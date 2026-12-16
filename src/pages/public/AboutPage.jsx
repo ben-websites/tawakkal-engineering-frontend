@@ -5,6 +5,7 @@ import { useSite } from '../../context/SiteContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { QUALITY_CHECKPOINTS } from '../../data/engineeringDetails';
 import { usePageSeo } from '../../utils/seo';
 
@@ -60,7 +61,7 @@ export function AboutPage() {
         titlePrimary={t('about.titlePrimary')}
         titleAccent={t('about.titleAccent')}
         subtitle={getLocalized(company?.aboutStatement, lang)}
-        backgroundImage="/images/hero-architecture.jpg"
+        backgroundImage={cloudinarySitePhoto('petrol-taj-forecourt-day')}
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.about') },
@@ -149,7 +150,7 @@ export function AboutPage() {
                   ) : (
                     <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center">
                       <img
-                        src="/images/commercial-building.jpg"
+                        src={cloudinarySitePhoto('petrol-taj-inauguration-plaque')}
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover opacity-20"
                       />
@@ -216,7 +217,7 @@ export function AboutPage() {
       {/* Core Engineering Principles (Background Image Band) */}
       <section className="relative overflow-hidden bg-[#141210] py-20 text-white">
         <img
-          src="/images/petrol-pump.jpg"
+          src={cloudinarySitePhoto('team-site-layout-supervision')}
           alt="Engineering Execution"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-18"
         />

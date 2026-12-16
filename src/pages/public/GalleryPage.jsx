@@ -4,6 +4,7 @@ import { Expand, X } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized, PROJECT_CATEGORY_META } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 export function GalleryPage() {
@@ -30,7 +31,7 @@ export function GalleryPage() {
         titlePrimary={t('gallery.titlePrimary')}
         titleAccent={t('gallery.titleAccent')}
         subtitle={t('gallery.subtitle')}
-        backgroundImage="/images/solar-energy.jpg"
+        backgroundImage={cloudinarySitePhoto('solar-elevated-array-wide')}
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.gallery') },
@@ -48,7 +49,10 @@ export function GalleryPage() {
                     : 'border border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
                 }`}
               >
-                {lang === 'ur' ? meta.ur : meta.en}
+                {lang === 'ur' ? meta.ur : meta.en}{' '}
+                <span className="opacity-70">
+                  ({key === 'all' ? items.length : items.filter((i) => i.category === key).length})
+                </span>
               </button>
             ))}
           </div>

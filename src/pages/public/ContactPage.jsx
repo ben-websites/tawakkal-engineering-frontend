@@ -1,19 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useSite } from '../../context/SiteContext';
+import { useAuth } from '../../context/AuthContext';
 import { PillButton } from '../../components/ui/PillButton';
 import { ConfirmModal } from '../../components/ui/ConfirmModal';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
+import { submitInquiryToFirestore } from '../../services/firestoreService';
 import { usePageSeo } from '../../utils/seo';
 
 export function ContactPage() {
   const { t, i18n } = useTranslation();
   const { settings, services } = useSite();
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const lang = i18n.language;
 
@@ -23,18 +27,27 @@ export function ContactPage() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
-      name: '',
-      phone: '',
-      email: '',
+      name: user?.name || '',
+      phone: user?.phone || '',
+      email: user?.email || '',
       companyName: '',
+      inquiryType: 'inquiry',
       service: preselectedService || 'Construction & Civil Engineering',
       location: 'Karachi, Pakistan',
       message: '',
     },
   });
+
+  useEffect(() => {
+    if (!user) return;
+    if (user.name) setValue('name', user.name);
+    if (user.email) setValue('email', user.email);
+    if (user.phone) setValue('phone', user.phone);
+  }, [user, setValue]);
 
   const [pendingData, setPendingData] = useState(null);
   const [submittedRecord, setSubmittedRecord] = useState(null);
@@ -44,7 +57,7 @@ export function ContactPage() {
     description: t('contact.subtitle'),
   });
 
-  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923000000000').replace(
+  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923362443915').replace(
     /[^0-9]/g,
     ''
   );
@@ -55,8 +68,15 @@ export function ContactPage() {
     : null;
 
   const buildInquiryWhatsappUrl = (data) => {
+    const typeLabel =
+      data.inquiryType === 'complaint'
+        ? 'Complaint / Service Issue'
+        : data.inquiryType === 'site-visit'
+          ? 'Free Site Visit Request'
+          : 'Project Inquiry / Quote';
     const lines = [
       'Assalam-o-Alaikum Tawakkal Engineering,',
+      `Type: ${typeLabel}`,
       `Name: ${data.name}`,
       `Phone: ${data.phone}`,
       data.email ? `Email: ${data.email}` : null,
@@ -72,11 +92,19 @@ export function ContactPage() {
     setPendingData(data);
   };
 
-  const confirmSubmission = () => {
+  const confirmSubmission = async () => {
     if (!pendingData) return;
-    setSubmittedRecord(pendingData);
+    const record = { ...pendingData };
+    setSubmittedRecord(record);
     setPendingData(null);
-    toast.success(t('contact.successTitle'));
+    await submitInquiryToFirestore(record);
+    toast.success(
+      record.inquiryType === 'complaint'
+        ? lang === 'ur'
+          ? 'آپ کی شکایت درج کر لی گئی ہے۔ ہماری ٹیم جلد رابطہ کرے گی۔'
+          : 'Your complaint has been logged. Our management team will follow up promptly.'
+        : t('contact.successTitle')
+    );
     reset();
   };
 
@@ -99,7 +127,7 @@ export function ContactPage() {
         titlePrimary={t('contact.titlePrimary')}
         titleAccent={t('contact.titleAccent')}
         subtitle={t('contact.subtitle')}
-        backgroundImage="/images/electrical-engineering.jpg"
+        backgroundImage={cloudinarySitePhoto('petrol-canopy-lighting-test')}
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.contact') },
@@ -135,7 +163,7 @@ export function ContactPage() {
           <Reveal className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl bg-[#141210] p-8 text-white shadow-md">
               <img
-                src="/images/hero-architecture.jpg"
+                src={cloudinarySitePhoto('petrol-taj-forecourt-day')}
                 alt=""
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
               />
@@ -154,15 +182,24 @@ export function ContactPage() {
                     <span>{getLocalized(settings?.address, lang, 'Karachi, Sindh, Pakistan')}</span>
                   </li>
                   {settings?.phone && (
-                    <li className="flex items-center gap-3.5">
-                      <Phone className="h-5 w-5 shrink-0 text-sky-400" />
-                      <a
-                        href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                        dir="ltr"
-                        className="hover:text-white"
-                      >
-                        {settings.phone}
-                      </a>
+                    <li className="flex items-start gap-3.5">
+                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
+                      <div className="flex flex-col gap-1" dir="ltr">
+                        <a
+                          href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                          className="font-semibold hover:text-white"
+                        >
+                          {settings.phone}
+                        </a>
+                        {settings?.secondaryPhone && (
+                          <a
+                            href={`tel:${settings.secondaryPhone.replace(/\s+/g, '')}`}
+                            className="text-xs text-stone-300 hover:text-white"
+                          >
+                            {settings.secondaryPhone}
+                          </a>
+                        )}
+                      </div>
                     </li>
                   )}
                   {settings?.email && (
@@ -234,7 +271,27 @@ export function ContactPage() {
                   {t('contact.formTitle')}
                 </h2>
 
-                <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                <div className="mt-5">
+                  <label className="block text-xs font-semibold text-stone-700">
+                    {lang === 'ur' ? 'پیغام کی نوعیت *' : 'Request Type *'}
+                  </label>
+                  <select
+                    {...register('inquiryType')}
+                    className="mt-1.5 w-full rounded-xl border border-[#DFD5C9] bg-white px-4 py-3 text-sm font-medium text-[#101E2B] focus:border-[#0167C1] focus:outline-none"
+                  >
+                    <option value="inquiry">
+                      {lang === 'ur' ? 'پروجیکٹ انکوائری / BOQ تخمینہ' : 'Project Inquiry / BOQ Quote'}
+                    </option>
+                    <option value="site-visit">
+                      {lang === 'ur' ? 'مفت سائٹ معائنہ بک کریں' : 'Book Free Site Visit (Karachi)'}
+                    </option>
+                    <option value="complaint">
+                      {lang === 'ur' ? 'شکایت / سروس فیڈبیک' : 'Complaint / Service Issue'}
+                    </option>
+                  </select>
+                </div>
+
+                <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   <div>
                     <label className="block text-xs font-semibold text-stone-700">
                       {t('contact.name')} *
@@ -364,11 +421,29 @@ export function ContactPage() {
 
       <ConfirmModal
         open={Boolean(pendingData)}
-        title={t('contact.confirmTitle')}
-        message={t('contact.confirmMessage')}
-        confirmLabel={t('contact.confirmYes')}
+        title={
+          pendingData?.inquiryType === 'complaint'
+            ? lang === 'ur'
+              ? 'کیا آپ یہ شکایت درج کروانا چاہتے ہیں؟'
+              : 'Confirm Complaint Submission'
+            : t('contact.confirmTitle')
+        }
+        message={
+          pendingData?.inquiryType === 'complaint'
+            ? lang === 'ur'
+              ? 'کیا آپ واقعی اپنی شکایت توکل انجینئرنگ کی انتظامیہ کو بھیجنا چاہتے ہیں؟ تصدیق کے بعد ہماری ٹیم آپ سے رابطہ کرے گی۔'
+              : 'Are you sure you want to submit this complaint to Tawakkal Engineering management? Once confirmed, it will be logged for priority review.'
+            : t('contact.confirmMessage')
+        }
+        confirmLabel={
+          pendingData?.inquiryType === 'complaint'
+            ? lang === 'ur'
+              ? 'جی ہاں، شکایت درج کریں'
+              : 'Yes, Submit Complaint'
+            : t('contact.confirmYes')
+        }
         cancelLabel={t('contact.cancel')}
-        variant="primary"
+        variant={pendingData?.inquiryType === 'complaint' ? 'danger' : 'primary'}
         onConfirm={confirmSubmission}
         onCancel={() => setPendingData(null)}
       />

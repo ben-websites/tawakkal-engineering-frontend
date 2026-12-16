@@ -146,7 +146,7 @@ export function EstimatorSection() {
   const indScope =
     INDUSTRIAL_SCOPES.find((s) => s.id === indScopeId) || INDUSTRIAL_SCOPES[0];
 
-  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923000000000').replace(
+  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923362443915').replace(
     /[^0-9]/g,
     ''
   );

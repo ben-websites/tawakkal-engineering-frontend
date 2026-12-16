@@ -21,6 +21,7 @@ import {
   PROJECT_STATUS_META,
 } from '../../utils/localize';
 import { PROJECT_CASE_DETAILS } from '../../data/engineeringDetails';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 export function ProjectDetailPage() {
@@ -61,7 +62,7 @@ export function ProjectDetailPage() {
       ? project.images
       : project.coverImage
         ? [project.coverImage]
-        : ['/images/commercial-building.jpg'];
+        : [cloudinarySitePhoto('petrol-taj-arafat-night')];
 
   const activePhoto = images[activePhotoIdx] || images[0];
   const caseDetails = PROJECT_CASE_DETAILS[project.slug] || null;
@@ -336,7 +337,7 @@ export function ProjectDetailPage() {
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]">
                     <img
-                      src={item.coverImage || '/images/commercial-building.jpg'}
+                      src={item.coverImage || cloudinarySitePhoto('petrol-taj-arafat-night')}
                       alt={getLocalized(item.title, lang)}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />

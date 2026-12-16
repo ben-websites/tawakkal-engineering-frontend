@@ -15,6 +15,7 @@ import { useSite } from '../../context/SiteContext';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { PillButton } from '../../components/ui/PillButton';
 import { getLocalized } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 const OVERSIGHT_AREAS = [
@@ -92,7 +93,7 @@ export function OwnerProfilePage() {
         titlePrimary={ownerName}
         titleAccent={lang === 'ur' ? '— بانی' : '— Founder'}
         subtitle={ownerRole}
-        backgroundImage="/images/commercial-building.jpg"
+        backgroundImage={cloudinarySitePhoto('petrol-taj-arafat-night')}
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.about'), to: '/about' },
@@ -127,7 +128,7 @@ export function OwnerProfilePage() {
                   ) : (
                     <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center">
                       <img
-                        src="/images/hero-architecture.jpg"
+                        src={cloudinarySitePhoto('petrol-taj-inauguration-plaque')}
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover opacity-25"
                       />
@@ -246,7 +247,7 @@ export function OwnerProfilePage() {
       {/* Areas of Executive Oversight with Background Image */}
       <section className="relative overflow-hidden border-t border-[#DFD5C9] bg-[#141210] py-20 text-white">
         <img
-          src="/images/electrical-engineering.jpg"
+          src={cloudinarySitePhoto('team-auto-level-engineers')}
           alt="Engineering Oversight"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
         />

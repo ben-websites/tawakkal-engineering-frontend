@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { ArchitecturalNotch } from './ArchitecturalNotch';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -62,7 +63,7 @@ export function PageHero({
   titlePrimary,
   titleAccent,
   subtitle,
-  backgroundImage = '/images/hero-architecture.jpg',
+  backgroundImage = cloudinarySitePhoto('petrol-taj-arafat-night'),
   breadcrumbs = [],
   actions = null,
   metrics = [],

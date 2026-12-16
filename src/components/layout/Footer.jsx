@@ -5,6 +5,7 @@ import { BrandLogo } from '../common/BrandLogo';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { useSite } from '../../context/SiteContext';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -18,8 +19,8 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[#DFD5C9] bg-[#141210] text-stone-300">
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.07]"
-        style={{ backgroundImage: "url('/images/hero-architecture.jpg')" }}
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.09]"
+        style={{ backgroundImage: `url('${cloudinarySitePhoto('petrol-taj-arafat-night')}')` }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8">
@@ -120,15 +121,24 @@ export function Footer() {
                 <span>{getLocalized(settings?.address, lang, 'Karachi, Pakistan')}</span>
               </li>
               {settings?.phone && (
-                <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 shrink-0 text-sky-400" />
-                  <a
-                    href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                    dir="ltr"
-                    className="transition hover:text-white"
-                  >
-                    {settings.phone}
-                  </a>
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+                  <div className="flex flex-col gap-1" dir="ltr">
+                    <a
+                      href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                      className="transition hover:text-white"
+                    >
+                      {settings.phone}
+                    </a>
+                    {settings?.secondaryPhone && (
+                      <a
+                        href={`tel:${settings.secondaryPhone.replace(/\s+/g, '')}`}
+                        className="text-xs text-stone-400 transition hover:text-white"
+                      >
+                        {settings.secondaryPhone}
+                      </a>
+                    )}
+                  </div>
                 </li>
               )}
               {settings?.email && (

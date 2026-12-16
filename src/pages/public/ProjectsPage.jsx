@@ -9,6 +9,7 @@ import {
   PROJECT_CATEGORY_META,
   PROJECT_STATUS_META,
 } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 export function ProjectsPage() {
@@ -41,7 +42,7 @@ export function ProjectsPage() {
         titlePrimary={t('projects.titlePrimary')}
         titleAccent={t('projects.titleAccent')}
         subtitle={t('projects.subtitle')}
-        backgroundImage="/images/commercial-building.jpg"
+        backgroundImage={cloudinarySitePhoto('petrol-taj-arafat-night')}
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.projects') },
@@ -120,7 +121,7 @@ export function ProjectsPage() {
                   >
                     <div className="relative aspect-[4/3.6] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm">
                       <img
-                        src={project.coverImage || '/images/commercial-building.jpg'}
+                        src={project.coverImage || cloudinarySitePhoto('petrol-taj-arafat-night')}
                         alt={getLocalized(project.title, lang)}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

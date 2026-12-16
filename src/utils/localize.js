@@ -1,3 +1,5 @@
+import { cloudinarySitePhoto } from '../services/cloudinaryService';
+
 /**
  * Safely returns localized text for a bilingual Firestore field { en, ur }.
  * Falls back gracefully to English when Urdu is incomplete, never rendering empty sections.
@@ -23,9 +25,9 @@ export const SERVICE_DIVISION_META = {
     ur: 'تعمیرات اور سول انجینئرنگ',
     shortEn: 'Civil Construction',
     shortUr: 'سول تعمیرات',
-    descEn: 'Petrol pump construction, residential buildings, flats, commercial buildings and general civil works.',
-    descUr: 'پیٹرول پمپ کی تعمیر، رہائشی عمارتیں، فلیٹس، کمرشل بلڈنگز اور جنرل سول ورکس۔',
-    image: '/images/petrol-pump.jpg',
+    descEn: 'Turnkey OMC petrol pumps, modern Karachi residences, G+3 flats, housing society roads, RCC sewerage & boundary walls.',
+    descUr: 'او ایم سی پیٹرول پمپس، کراچی کے جدید مکانات، G+3 فلیٹس، ہاؤسنگ سوسائٹی روڈز، آر سی سی سیوریج اور باؤنڈری والز۔',
+    image: cloudinarySitePhoto('petrol-taj-arafat-night'),
   },
   'technical-calibration': {
     number: '02',
@@ -33,9 +35,9 @@ export const SERVICE_DIVISION_META = {
     ur: 'ٹیکنیکل اور کیلیبریشن خدمات',
     shortEn: 'Technical & Calibration',
     shortUr: 'کیلیبریشن سروسز',
-    descEn: 'Petrol pump calibration, technical operations and specialized engineering services.',
-    descUr: 'پیٹرول پمپ کیلیبریشن، تکنیکی آپریشنز اور خصوصی انجینئرنگ خدمات۔',
-    image: '/images/technical-calibration.jpg',
+    descEn: 'Volumetric petrol pump calibration, highway OMC canopy maintenance, dispenser commissioning & tank verification.',
+    descUr: 'پیٹرول پمپ ڈسپنسر کیلیبریشن، ہائی وے کینوپی مینٹیننس، کمیشننگ اور ٹینک پیمائش کی خدمات۔',
+    image: cloudinarySitePhoto('petrol-carwash-dispenser'),
   },
   'electrical-engineering': {
     number: '03',
@@ -43,9 +45,9 @@ export const SERVICE_DIVISION_META = {
     ur: 'الیکٹریکل انجینئرنگ',
     shortEn: 'Electrical Works',
     shortUr: 'الیکٹریکل ورکس',
-    descEn: 'Electrical installations, commercial wiring, switchgear, earthing and maintenance works.',
-    descUr: 'الیکٹریکل انسٹالیشن، کمرشل وائرنگ، سوئچ گیئر اور مینٹیننس کی خدمات۔',
-    image: '/images/electrical-engineering.jpg',
+    descEn: 'Engineered commercial power rooms, copper busbars, LED petrol canopies, mart AC fit-outs & dedicated earthing.',
+    descUr: 'کمرشل پاور رومز، کاپر بس بارز، ایل ای ڈی کینوپی لائٹنگ، مارٹ اے سی فٹ آؤٹ اور کاپر ارتھنگ۔',
+    image: cloudinarySitePhoto('petrol-canopy-lighting-test'),
   },
   'solar-energy': {
     number: '04',
@@ -53,9 +55,9 @@ export const SERVICE_DIVISION_META = {
     ur: 'سولر انرجی سولیوشنز',
     shortEn: 'Solar Energy',
     shortUr: 'سولر انرجی',
-    descEn: 'Solar panel sales, installation, system solutions and installment-based purchasing.',
-    descUr: 'سولر پینل فروخت، انسٹالیشن، مکمل سسٹمز اور آسان اقساط کی سہولت۔',
-    image: '/images/solar-energy.jpg',
+    descEn: 'Elevated steel bifacial solar arrays, Inverex + Green Lithium LiFePO4 hybrid rooms & easy Karachi installments.',
+    descUr: 'ایلیویٹڈ بائی فیشل سولر اسٹرکچرز، انوریکس و لیتھیم ہائبرڈ پاور رومز اور آسان اقساط کی سہولت۔',
+    image: cloudinarySitePhoto('solar-elevated-array-wide'),
   },
 };
 

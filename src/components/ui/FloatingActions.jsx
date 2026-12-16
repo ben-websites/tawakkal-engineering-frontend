@@ -26,7 +26,7 @@ export function FloatingActions() {
     }
   };
 
-  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923000000000').replace(
+  const whatsappDigits = (settings?.whatsapp || settings?.phone || '+923362443915').replace(
     /[^0-9]/g,
     ''
   );

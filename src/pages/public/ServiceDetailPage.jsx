@@ -6,6 +6,7 @@ import { PillButton } from '../../components/ui/PillButton';
 import { Reveal } from '../../components/ui/MotionPrimitives';
 import { getLocalized, SERVICE_DIVISION_META } from '../../utils/localize';
 import { SERVICE_TECH_SPECS } from '../../data/engineeringDetails';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 export function ServiceDetailPage() {
@@ -72,7 +73,7 @@ export function ServiceDetailPage() {
         <Reveal delay={0.08}>
           <div className="mt-10 overflow-hidden rounded-3xl border border-[#DFD5C9] bg-[#EDE5DC] shadow-sm">
             <img
-              src={service.coverImage || divMeta?.image || '/images/commercial-building.jpg'}
+              src={service.coverImage || divMeta?.image || cloudinarySitePhoto('petrol-taj-arafat-night')}
               alt={getLocalized(service.title, lang)}
               className="h-[340px] w-full object-cover sm:h-[480px]"
             />
@@ -218,7 +219,7 @@ export function ServiceDetailPage() {
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#EDE5DC]">
                     <img
-                      src={item.coverImage || '/images/commercial-building.jpg'}
+                      src={item.coverImage || cloudinarySitePhoto('petrol-sales-mart-solar')}
                       alt={getLocalized(item.title, lang)}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />

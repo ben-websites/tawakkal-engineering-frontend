@@ -1,176 +1,188 @@
 export const SITE_FAQS = [
   {
     q: {
-      en: 'How does Tawakkal Engineering’s written itemized BOQ contract work?',
-      ur: 'توکل انجینئرنگ کا تحریری BOQ معاہدہ کس طرح کام کرتا ہے؟',
+      en: 'How does Tawakkal Engineering Company’s written itemized BOQ contract work?',
+      ur: 'توکل انجینئرنگ کمپنی کا تحریری BOQ معاہدہ کس طرح کام کرتا ہے؟',
     },
     a: {
-      en: 'Before any mobilization begins, our engineering team inspects your site in Karachi and prepares a written Bill of Quantities (BOQ) listing exact material brands, steel grades, concrete ratios, scope items, and milestone payment stages. This protects you from verbal guesswork and mid-project cost escalations.',
-      ur: 'کام شروع ہونے سے پہلے ہماری ٹیم کراچی میں آپ کی سائٹ کا معائنہ کر کے تحریری BOQ تیار کرتی ہے جس میں میٹیریل کے برانڈز، اسٹیل گریڈ، کنکریٹ تناسب اور مرحلہ وار ادائیگی واضح طور پر درج ہوتی ہے۔',
+      en: 'Before mobilization begins, our engineering team inspects your site in Karachi or Sindh and prepares a written Bill of Quantities (BOQ) listing exact material brands, Grade-60 steel specs, concrete ratios, scope items, and milestone payment stages — eliminating verbal rate hikes.',
+      ur: 'کام شروع ہونے سے پہلے ہماری ٹیم سائٹ کا معائنہ کر کے تحریری BOQ تیار کرتی ہے جس میں میٹیریل کے برانڈز، گریڈ-60 اسٹیل، کنکریٹ تناسب اور مرحلہ وار ادائیگی واضح طور پر درج ہوتی ہے۔',
     },
   },
   {
     q: {
-      en: 'Do you handle both Grey Structure and full Turnkey construction in Karachi?',
-      ur: 'کیا آپ کراچی میں گرے اسٹرکچر اور مکمل ٹرن کی تعمیر دونوں کرتے ہیں؟',
+      en: 'Can Tawakkal Engineering build a complete turnkey OMC petrol station from excavation to inauguration?',
+      ur: 'کیا توکل انجینئرنگ کھدائی سے افتتاح تک مکمل ٹرن کی پیٹرول پمپ تعمیر کر سکتی ہے؟',
     },
     a: {
-      en: 'Yes. We execute standalone Grey Structure packages (excavation, anti-termite, Grade-60 RCC frame, masonry, plastering, DPC, and water tanks) as well as full Executive Turnkey builds including tiling, kitchens, wardrobes, plumbing, concealed electrical, and exterior facade finishing.',
-      ur: 'جی ہاں، ہم علیحدہ گرے اسٹرکچر اور مکمل ٹرن کی (بنیاد سے چابی تک) دونوں پیکیجز میں رہائشی مکانات، فلیٹس اور کمرشل عمارتیں تعمیر کرتے ہیں۔',
+      en: 'Yes — as demonstrated by our completed TAJ GASOLINE (Taj Arafat 131) station in Karachi, our in-house teams handle auto-level surveying, double-mesh RCC underground tank pits, bitumen waterproofing, angled V-column steel canopies, glass/ACP sales marts, car wash & oil change bays, tyre shops, LED price monoliths, rooftop solar, electrical, and dispenser calibration under one contract.',
+      ur: 'جی ہاں — کراچی میں ہمارے مکمل شدہ منصوبے تاج گیسولین (تاج عرفات 131) کی طرح ہماری ٹیمیں آٹو لیول سروے، انڈر گراؤنڈ ٹینک پٹ، بٹومین واٹر پروفنگ، اسٹیل کینوپی، گلاس سیلز مارٹ، کار واش و آئل چینج، ٹائر شاپ، ایل ای ڈی پرائس مونو لیتھ، روف ٹاپ سولر اور کیلیبریشن ایک ہی معاہدے میں مکمل کرتی ہیں۔',
     },
   },
   {
     q: {
-      en: 'Can one team complete petrol pump civil works, electrical wiring, and dispenser calibration?',
-      ur: 'کیا ایک ہی ٹیم پیٹرول پمپ کے سول ورکس، الیکٹریکل اور کیلیبریشن مکمل کر سکتی ہے؟',
+      en: 'Do you construct both Grey Structure and full Turnkey houses & G+3 flats in Karachi?',
+      ur: 'کیا آپ کراچی میں گرے اسٹرکچر اور مکمل ٹرن کی مکانات و G+3 فلیٹس دونوں تعمیر کرتے ہیں؟',
     },
     a: {
-      en: 'Yes — that is one of our core strengths. Our Civil, Electrical, and Technical Calibration divisions coordinate under one management team, covering underground RCC tank chambers, canopy footings, rigid forecourt paving, canopy LED lighting, earthing, and volumetric fuel dispenser calibration.',
-      ur: 'جی ہاں، یہ ہماری بنیادی خصوصیت ہے۔ ہمارے سول، الیکٹریکل اور کیلیبریشن شعبے ایک ہی انتظام کے تحت انڈر گراؤنڈ ٹینک چیمبرز، کینوپی فاؤنڈیشنز، فورکورٹ، لائٹنگ اور ڈسپنسر کیلیبریشن مکمل کرتے ہیں۔',
+      en: 'Yes. We execute standalone Grey Structure packages as well as complete Turnkey residences and G+3 apartment blocks — practicing concrete cube compressive testing, bitumen foundation waterproofing, hessian gunny-bag curing, stone cladding, CNC jali elevations, and concealed copper wiring.',
+      ur: 'جی ہاں، ہم گرے اسٹرکچر اور مکمل ٹرن کی مکانات و G+3 فلیٹس دونوں تعمیر کرتے ہیں — کنکریٹ کیوب ٹیسٹنگ، بٹومین واٹر پروفنگ، ٹاٹ کیورنگ، اسٹون کلیڈنگ اور خفیہ کاپر وائرنگ کے ساتھ۔',
     },
   },
   {
     q: {
-      en: 'How do your Solar Energy installment plans work?',
-      ur: 'سولر انرجی کے آسان اقساط کے منصوبے کس طرح کام کرتے ہیں؟',
+      en: 'How do your Solar Energy systems & installment plans work?',
+      ur: 'آپ کے سولر سسٹمز اور آسان اقساط کے منصوبے کس طرح کام کرتے ہیں؟',
     },
     a: {
-      en: 'We first conduct a roof shadow survey and review your K-Electric bill to size the ideal 5kW–30kW+ on-grid or hybrid system. Eligible residential and commercial clients in Karachi can choose either upfront cash installation or structured monthly installment options with full hot-dip galvanized framing and dual earthing included.',
-      ur: 'پہلے ہم چھت کا سروے اور بجلی بل کا جائزہ لے کر موزوں کلو واٹ سسٹم تجویز کرتے ہیں۔ کراچی کے اہل رہائشی اور کمرشل صارفین نقد یا آسان ماہانہ اقساط پر مکمل انسٹالیشن حاصل کر سکتے ہیں۔',
+      en: 'We design elevated braced steel bifacial solar structures and commercial/residential Inverex hybrid systems with Green Lithium LiFePO4 battery banks, solid copper busbars, and dual earthing. Eligible Karachi clients can opt for upfront cash or structured monthly installment plans.',
+      ur: 'ہم مضبوط ایلیویٹڈ بائی فیشل سولر اسٹرکچرز اور انوریکس ہائبرڈ انورٹرز مع گرین لیتھیم بیٹری بینکس نصب کرتے ہیں۔ کراچی کے اہل کلائنٹس نقد یا آسان ماہانہ اقساط کا انتخاب کر سکتے ہیں۔',
     },
   },
   {
     q: {
-      en: 'How are payments structured during construction or engineering projects?',
-      ur: 'منصوبے کے دوران ادائیگی کا طریقہ کار کیا ہوتا ہے؟',
+      en: 'Do you also undertake housing society roads, sewerage, precast boundary walls & projects outside Karachi?',
+      ur: 'کیا آپ ہاؤسنگ سوسائٹی روڈز، سیوریج، پری کاسٹ باؤنڈری وال اور کراچی سے باہر بھی کام کرتے ہیں؟',
     },
     a: {
-      en: 'All payments are 100% milestone-based and tied directly to completed, inspected stages (for example: excavation & plinth, ground slab casting, masonry & plaster, electrical rough-in, or commissioning). Clients never pay blindly ahead of physical site progress.',
-      ur: 'تمام ادائیگیاں 100% مرحلہ وار ہوتی ہیں اور ہر مرحلے (مثلاً فاؤنڈیشن، سلیب کاسٹنگ، چنائی، وائرنگ یا کمیشننگ) کی جانچ اور تسلی کے بعد لی جاتی ہیں۔',
+      en: 'Yes. We mobilize excavators, Dynapac vibratory rollers, graders, and borehole rigs for housing society roads, precast RCC sewerage mains, interlocking tuff-tile roads, and precast boundary walls across Sindh — and we also execute multi-storey RCC construction in Northern Pakistan.',
+      ur: 'جی ہاں، ہم سندھ بھر میں ہاؤسنگ سوسائٹی روڈز، آر سی سی سیوریج، ٹف ٹائل سڑکوں اور پری کاسٹ باؤنڈری وال کے ساتھ ساتھ شمالی پاکستان میں ملٹی اسٹوری آر سی سی منصوبے بھی انجام دیتے ہیں۔',
     },
   },
   {
     q: {
-      en: 'Can we book a free on-site inspection in Karachi before deciding?',
-      ur: 'کیا ہم فیصلہ کرنے سے پہلے کراچی میں مفت سائٹ معائنہ بک کر سکتے ہیں؟',
+      en: 'How can we book a free site visit or request a written estimate?',
+      ur: 'ہم مفت سائٹ وزٹ یا تحریری تخمینہ کیسے حاصل کر سکتے ہیں؟',
     },
     a: {
-      en: 'Yes. Contact us via phone, WhatsApp, or the Contact page to schedule an on-site visit across DHA, Clifton, Gulshan, PECHS, Scheme 33, SITE, Korangi, or Super Highway. We assess your site and share a transparent written proposal with no obligation.',
-      ur: 'جی ہاں، آپ فون، واٹس ایپ یا کانٹیکٹ پیج کے ذریعے کراچی بھر میں مفت سائٹ وزٹ بک کر سکتے ہیں۔ ہماری ٹیم موقع پر جا کر واضح تحریری تخمینہ فراہم کرتی ہے۔',
+      en: 'Call or WhatsApp us directly on 0336-2443915 or 0300-0591813, or submit your project details on our Contact page. Our engineers will visit your site and provide a clear, itemized written proposal with zero obligation.',
+      ur: 'آپ ہمیں براہِ راست 0336-2443915 یا 0300-0591813 پر کال یا واٹس ایپ کر سکتے ہیں، یا کانٹیکٹ پیج پر تفصیلات درج کریں۔ ہماری ٹیم سائٹ کا معائنہ کر کے شفاف تحریری تخمینہ فراہم کرے گی۔',
     },
   },
 ];
 
 export const SERVICE_TECH_SPECS = {
   'petrol-pump-construction': [
-    { label: { en: 'Tank Pit Structure', ur: 'ٹینک پٹ اسٹرکچر' }, value: { en: 'Waterproofed 1:1.5:3 RCC Chamber with Rebar Cradles', ur: 'واٹر پروفڈ 1:1.5:3 آر سی سی چیمبر' } },
-    { label: { en: 'Steel Reinforcement', ur: 'اسٹیل ری انفورسمنٹ' }, value: { en: 'Grade-60 Deformed Structural Steel', ur: 'گریڈ-60 ڈیفارمڈ سریا' } },
-    { label: { en: 'Forecourt Pavement', ur: 'فورکورٹ پیونگ' }, value: { en: 'Heavy-Duty Rigid Reinforced Concrete Slab', ur: 'ہیوی ڈیوٹی مضبوط کنکریٹ سلیب' } },
-    { label: { en: 'Drainage & Safety', ur: 'نکاسی آب اور سیفٹی' }, value: { en: 'Oil-Water Interceptor Trench + Dedicated Earthing', ur: 'آئل ٹریپ ڈرینیج + مخصوص ارتھنگ' } },
+    { label: { en: 'Tank Pit Structure', ur: 'ٹینک پٹ اسٹرکچر' }, value: { en: 'Double-Mesh Grade-60 RCC Pit + Bitumen Waterproofing', ur: 'ڈبل میش گریڈ-60 آر سی سی پٹ + بٹومین واٹر پروفنگ' } },
+    { label: { en: 'Canopy & Fascia', ur: 'کینوپی اور فیشیا' }, value: { en: 'Angled Steel V-Columns, Corrugated Soffit & Illuminated ACP', ur: 'اسٹیل وی-کالمز، سوفٹ شیٹنگ اور روشن اے سی پی فیشیا' } },
+    { label: { en: 'Forecourt & Bays', ur: 'فورکورٹ اور سروس بے' }, value: { en: 'Rigid RCC + Tuff-Tile Paving, Car Wash Lift & Tyre Shop', ur: 'مضبوط آر سی سی + ٹف ٹائل فورکورٹ، کار واش اور ٹائر شاپ' } },
+    { label: { en: 'Quality Control', ur: 'کوالٹی کنٹرول' }, value: { en: 'Auto-Level Survey, Concrete Cube Testing & PPE Discipline', ur: 'آٹو لیول سروے، کنکریٹ کیوب ٹیسٹنگ اور پی پی ای سیفٹی' } },
   ],
   'grey-structure-turnkey-construction': [
-    { label: { en: 'Structural Steel', ur: 'اسٹرکچرل اسٹیل' }, value: { en: 'Verified Grade-60 Deformed Steel Bars', ur: 'مستند گریڈ-60 ڈیفارمڈ سریا' } },
-    { label: { en: 'RCC Concrete Mix', ur: 'آر سی سی کنکریٹ مکس' }, value: { en: '1:2:4 Machine-Vibrated with Pond Curing', ur: '1:2:4 مشین وائبریٹڈ اور مکمل کیورنگ' } },
-    { label: { en: 'Damp & Termite Protection', ur: 'سیم و دیمک سے تحفظ' }, value: { en: 'Anti-Termite Soil Barrier + Bitumen DPC Membrane', ur: 'اینٹی ٹرمائٹ ٹریٹمنٹ + بٹومین ڈی پی سی' } },
-    { label: { en: 'Contract & Billing', ur: 'معاہدہ اور بلنگ' }, value: { en: 'Written Itemized BOQ · Milestone Payments', ur: 'تحریری BOQ · مرحلہ وار ادائیگی' } },
+    { label: { en: 'Structural Steel', ur: 'اسٹرکچرل اسٹیل' }, value: { en: 'Verified Grade-60 Deformed Steel + Cover Spacers', ur: 'مستند گریڈ-60 سریا + کنکریٹ کور اسپیسر' } },
+    { label: { en: 'Concrete & Curing', ur: 'کنکریٹ اور کیورنگ' }, value: { en: 'Cube-Tested Vibrated RCC + Hessian Gunny-Bag Curing', ur: 'کیوب ٹیسٹڈ وائبریٹڈ کنکریٹ + ٹاٹ کیورنگ' } },
+    { label: { en: 'Waterproofing', ur: 'واٹر پروفنگ' }, value: { en: 'Bitumen-Coated Footings, Plinth Tie Beams & DPC', ur: 'فاؤنڈیشنز اور پلنتھ بیمز پر بٹومین واٹر پروفنگ' } },
+    { label: { en: 'Architectural Finishes', ur: 'آرکیٹیکچرل فنشنگ' }, value: { en: 'Stone Cladding, CNC Jali, Marble Steps & LED Elevation', ur: 'اسٹون کلیڈنگ، سی این سی جالی، ماربل اور ایل ای ڈی فساڈ' } },
   ],
-  'renovation-remodeling-civil-works': [
-    { label: { en: 'Structural Safety', ur: 'اسٹرکچرل سیفٹی' }, value: { en: 'Load-Bearing Assessment Prior to Demolition', ur: 'توڑ پھوڑ سے پہلے اسٹرکچرل لوڈ معائنہ' } },
-    { label: { en: 'Waterproofing', ur: 'واٹر پروفنگ' }, value: { en: 'Elastomeric Roof & Bath Seepage Membranes', ur: 'چھت اور باتھ روم کی کیمیکل واٹر پروفنگ' } },
-    { label: { en: 'Trade Integration', ur: 'مربوط کام' }, value: { en: 'Civil + Plumbing + Electrical Under One Scope', ur: 'سول، پلمبنگ اور الیکٹریکل ایک ہی معاہدے میں' } },
-    { label: { en: 'Site Hygiene', ur: 'سائٹ کی صفائی' }, value: { en: 'Scheduled Debris Removal & Clean Handover', ur: 'ملبے کی بروقت صفائی اور صاف حوالگی' } },
+  'housing-society-roads-civil-infrastructure': [
+    { label: { en: 'Road Compaction', ur: 'روڈ کمپیکشن' }, value: { en: 'Motor Grader + Dynapac Vibratory Road Roller', ur: 'موٹر گریڈر + ڈائنا پیک وائبریٹری روڈ رولر' } },
+    { label: { en: 'Sewerage Mains', ur: 'سیوریج پائپ لائن' }, value: { en: 'Precast RCC Pipes Installed via Volvo Excavators', ur: 'وولوو ایکسکیویٹر سے پری کاسٹ آر سی سی سیوریج پائپس' } },
+    { label: { en: 'Paving & Walls', ur: 'سڑکیں اور چاردیواری' }, value: { en: 'Interlocking Tuff-Tile Roads & Precast RCC Boundary Walls', ur: 'انٹرلاکنگ ٹف ٹائل روڈز اور پری کاسٹ باؤنڈری والز' } },
+    { label: { en: 'Steel & Civil', ur: 'اسٹیل اور سول ورکس' }, value: { en: 'Industrial Steel Sheds, Clock Towers & Custom MS Gates', ur: 'انڈسٹریل اسٹیل شیڈز، کلاک ٹاورز اور ایم ایس گیٹس' } },
   ],
   'petrol-pump-calibration-technical': [
     { label: { en: 'Calibration Standard', ur: 'کیلیبریشن معیار' }, value: { en: 'Precision Volumetric Prover Verification', ur: 'درست والیومیٹرک پروور ویری فکیشن' } },
-    { label: { en: 'Fuel Types Covered', ur: 'شامل فیول اقسام' }, value: { en: 'PMG Petrol, Hi-Octane & High-Speed Diesel', ur: 'پیٹرول، ہائی آکٹین اور ڈیزل نوزلز' } },
-    { label: { en: 'Diagnostics Scope', ur: 'تشخیص کا دائرہ کار' }, value: { en: 'Flow Meters, Pulsers, Solenoids & Pumping Units', ur: 'فلو میٹرز، پلسر، والوز اور پمپنگ یونٹس' } },
+    { label: { en: 'Fuel Grades Covered', ur: 'شامل فیول اقسام' }, value: { en: 'PMG Petrol, Hi-Octane & High-Speed Diesel', ur: 'پیٹرول، ہائی آکٹین اور ڈیزل نوزلز' } },
+    { label: { en: 'Forecourt Servicing', ur: 'فورکورٹ سروسنگ' }, value: { en: 'Highway Canopy Lighting, Soffits & Dispenser Diagnostics', ur: 'ہائی وے کینوپی لائٹنگ، سوفٹ اور ڈسپنسر تشخیص' } },
     { label: { en: 'Tank Verification', ur: 'ٹینک جانچ' }, value: { en: 'Dip-Chart Checks & Water-Finding Inspection', ur: 'ڈپ چارٹ ویری فکیشن اور واٹر چیک' } },
   ],
   'electrical-engineering-works': [
-    { label: { en: 'Busbar & Panels', ur: 'بس بارز اور پینلز' }, value: { en: 'Dressed Solid Copper Busbars & Labeled MCCB/MCB', ur: 'سالڈ کاپر بس بارز اور لیبل شدہ بریکرز' } },
-    { label: { en: 'Cabling Standard', ur: 'کیبلنگ معیار' }, value: { en: 'Flame-Retardant Pure Copper Cables in Conduits', ur: 'خالص کاپر کیبلز محفوظ کنڈیوٹ پائپنگ میں' } },
-    { label: { en: 'Backup Integration', ur: 'بیک اپ انٹیگریشن' }, value: { en: 'Automatic Transfer Switch (ATS) & Phase Balancing', ur: 'اے ٹی ایس جنریٹر چینج اوور اور فیز بیلنسنگ' } },
-    { label: { en: 'Safety Testing', ur: 'سیفٹی ٹیسٹنگ' }, value: { en: 'Copper Earthing Bore + Insulation Megger Testing', ur: 'کاپر ارتھنگ بور اور میگر سیفٹی ٹیسٹنگ' } },
+    { label: { en: 'Power Rooms', ur: 'پاور رومز' }, value: { en: 'Dressed Solid Copper Busbars, Changeover & PVC Trunking', ur: 'سالڈ کاپر بس بارز، چینج اوور اور پی وی سی ٹرنکنگ' } },
+    { label: { en: 'Forecourt Lighting', ur: 'فورکورٹ لائٹنگ' }, value: { en: 'High-Output Canopy LEDs & Illuminated Price Monoliths', ur: 'ہائی آؤٹ پٹ کینوپی ایل ای ڈیز اور پرائس مونو لیتھ' } },
+    { label: { en: 'Building MEP', ur: 'بلڈنگ وائرنگ' }, value: { en: 'Concealed Pure Copper Cables, Split ACs & Facade LEDs', ur: 'خالص کاپر کیبلز، اسپلٹ اے سی اور ایلیویشن ایل ای ڈیز' } },
+    { label: { en: 'Safety & Earthing', ur: 'سیفٹی اور ارتھنگ' }, value: { en: 'Dedicated Copper Earthing Bores + Voltage Relays & SPDs', ur: 'مخصوص کاپر ارتھنگ بور + وولٹیج ریلیز اور سرج پروٹیکشن' } },
   ],
   'solar-energy-solutions': [
-    { label: { en: 'PV Modules', ur: 'سولر پینلز' }, value: { en: 'Tier-1 Monocrystalline / N-Type Bifacial Panels', ur: 'ٹائر-1 مونو کرسٹلائن / بائی فیشل پینلز' } },
-    { label: { en: 'Mounting Frame', ur: 'ماؤنٹنگ اسٹرکچر' }, value: { en: 'Hot-Dip Galvanized Coastal Wind-Load Structure', ur: 'ساحلی ہوا کے لیے مضبوط گیلوانائزڈ فریم' } },
-    { label: { en: 'Protection & Earthing', ur: 'پروٹیکشن اور ارتھنگ' }, value: { en: 'Dual AC/DC Copper Earthing + Breakers & SPDs', ur: 'علیحدہ اے سی و ڈی سی ارتھنگ + سرج پروٹیکشن' } },
+    { label: { en: 'PV Modules', ur: 'سولر پینلز' }, value: { en: 'Tier-1 N-Type Bifacial Solar Modules', ur: 'ٹائر-1 این-ٹائپ بائی فیشل سولر پینلز' } },
+    { label: { en: 'Hybrid Hardware', ur: 'ہائبرڈ ہارڈویئر' }, value: { en: 'Inverex Hybrid Inverters + Green Lithium LiFePO4 Banks', ur: 'انوریکس ہائبرڈ انورٹرز + گرین لیتھیم بیٹری بینکس' } },
+    { label: { en: 'Mounting Frame', ur: 'ماؤنٹنگ اسٹرکچر' }, value: { en: 'Heavy-Gauge Wind-Braced Elevated Steel Structure', ur: 'ساحلی ہواؤں کے لیے مضبوط ایلیویٹڈ اسٹیل فریم' } },
     { label: { en: 'Payment Options', ur: 'ادائیگی کے اختیارات' }, value: { en: 'Cash or Structured Karachi Installment Plans', ur: 'نقد یا کراچی کے لیے آسان اقساط کے منصوبے' } },
   ],
 };
 
 export const PROJECT_CASE_DETAILS = {
-  'karachi-highway-fuel-station-development': {
+  'taj-arafat-131-petrol-station-karachi': {
     challenge: {
-      en: 'High heavy-vehicle axle loads along Super Highway required crack-resistant forecourt concrete and waterproofed deep tank containment without delaying piping & canopy erection.',
-      ur: 'سپر ہائی وے پر بھاری ٹریفک کے دباؤ کے پیشِ نظر مضبوط کنکریٹ فورکورٹ اور واٹر پروفڈ انڈر گراؤنڈ ٹینک چیمبرز کی بروقت تکمیل اہم چیلنج تھا۔',
+      en: 'Delivering a full urban OMC petrol station — including deep waterproofed underground tank pits, angled steel V-column canopy, double-height glass sales mart with rooftop solar, car wash lift bay, tyre shop, and LED monolith — under strict quality testing and timeline discipline.',
+      ur: 'شہری علاقے میں گہرے واٹر پروفڈ انڈر گراؤنڈ ٹینک پٹ، وی-کالم کینوپی، گلاس سیلز مارٹ مع روف ٹاپ سولر، کار واش لفٹ بے اور ایل ای ڈی مونو لیتھ کو مقررہ وقت اور سخت کوالٹی ٹیسٹنگ کے ساتھ مکمل کرنا۔',
     },
     specs: [
-      { label: 'Forecourt Area', value: '14,000 sq ft Rigid RCC' },
-      { label: 'Tank Chamber', value: 'Waterproofed Reinforced UST Pit' },
-      { label: 'Steel Spec', value: 'Grade-60 Deformed Rebar' },
-      { label: 'Lighting & Safety', value: 'LED Canopy + Copper Earthing' },
+      { label: 'Client & Site', value: 'TAJ GASOLINE — Taj Arafat 131' },
+      { label: 'Underground Works', value: 'Double-Mesh Grade-60 RCC UST Pit' },
+      { label: 'Quality Control', value: 'Bitumen Coat + Concrete Cube Tests' },
+      { label: 'Added Facilities', value: 'Glass Mart, Solar, Car Wash, Tyre Shop & Wudu' },
     ],
   },
-  'modern-commercial-residential-plaza-karachi': {
+  'karachi-modern-residence-turnkey': {
     challenge: {
-      en: 'Coastal humidity and high salinity in Clifton demanded disciplined concrete cover, damp-proof coursing, and corrosion-protected exterior finishing alongside balanced multi-floor electrical loads.',
-      ur: 'کلفٹن کے ساحلی ماحول میں نمی اور زنگ سے بچاؤ کے لیے معیاری کنکریٹ کور، واٹر پروفنگ اور محفوظ تھری فیز الیکٹریکل ڈسٹری بیوشن درکار تھی۔',
+      en: 'Transforming a Karachi residential plot from block masonry and groove plastering into a refined modern G+2 elevation with durable coastal stone cladding, CNC jali work, and warm dusk architectural lighting on a transparent BOQ.',
+      ur: 'کراچی کے رہائشی پلاٹ کو گرے اسٹرکچر سے جدید اسٹون کلیڈنگ، سی این سی جالی، ماربل سیڑھیوں اور وارم ایلیویشن لائٹنگ والے مکمل مکان میں شفاف BOQ کے تحت تبدیل کرنا۔',
     },
     specs: [
-      { label: 'Configuration', value: 'Ground + 4 Storeys (~11,500 sq ft)' },
-      { label: 'Concrete Mix', value: '1:2:4 Machine-Vibrated RCC' },
-      { label: 'Waterproofing', value: 'Bitumen DPC + Roof Membrane' },
-      { label: 'Electrical', value: 'Floor-Wise Balanced 3-Phase DBs' },
+      { label: 'Configuration', value: 'G+2 Modern Turnkey Residence' },
+      { label: 'Facade Materials', value: 'Charcoal Slate Tile, Groove Plaster & CNC Jali' },
+      { label: 'Entrance Finish', value: 'Wood-Grain Heavy Steel Gates & Marble Steps' },
+      { label: 'Lighting & MEP', value: 'Concealed Copper Wiring + Warm Elevation LEDs' },
     ],
   },
-  'commercial-rooftop-solar-installation-karachi': {
+  'commercial-elevated-solar-inverex-lithium': {
     challenge: {
-      en: 'Coastal salt winds and zero tolerance for roof seepage required hot-dip galvanized structural framing, chemical anchor sealing, and cleanly separated AC/DC protection.',
-      ur: 'ساحلی ہواؤں اور چھت کی لیکیج سے بچاؤ کے لیے گیلوانائزڈ فریم، کیمیکل اینکر سیلنگ اور علیحدہ اے سی/ڈی سی ارتھنگ لازمی تھی۔',
+      en: 'Providing 24/7 uninterrupted commercial power along the windy highway corridor while preserving usable rooftop space and maintaining clean, service-ready indoor electrical safety.',
+      ur: 'تیز ہواؤں والے ہائی وے کوریڈور پر چھت کی جگہ محفوظ رکھتے ہوئے 24 گھنٹے بلا تعطل کمرشل بجلی اور محفوظ پاور روم کی تیاری۔',
     },
     specs: [
-      { label: 'System Capacity', value: '30kW Commercial Rooftop Array' },
-      { label: 'Structure', value: 'Hot-Dip Galvanized Wind-Braced Frame' },
-      { label: 'Protection', value: 'AC/DC SPDs + Dual Copper Earthing' },
-      { label: 'Roof Safety', value: 'Waterproofed Chemical Anchor Grouting' },
+      { label: 'Mounting Frame', value: 'Cross-Braced Elevated Heavy Steel Structure' },
+      { label: 'Inverters', value: '3x Synchronized Inverex Hybrid Solar Inverters' },
+      { label: 'Battery Storage', value: '3x Green Lithium LiFePO4 Battery Banks' },
+      { label: 'Power Room Busbar', value: 'Solid Copper DC Busbars + Changeover & Relays' },
     ],
   },
-  'industrial-switchgear-electrical-upgrade': {
+  'karachi-g3-corner-residential-flats': {
     challenge: {
-      en: 'Unbalanced three-phase loads and aging switchgear caused frequent breaker trips during peak factory shifts, requiring a structured changeover with minimal downtime.',
-      ur: 'فیکٹری میں تھری فیز لوڈ کے عدم توازن اور پرانے سوئچ گیئر کی وجہ سے بار بار ٹرپنگ ہو رہی تھی جسے کم سے کم تعطل کے ساتھ اپ گریڈ کیا گیا۔',
+      en: 'Maintaining strict vertical plumb, seismic rebar cover, and proper water curing across four stacked residential floors on a compact Karachi corner plot.',
+      ur: 'کراچی کے کارنر پلاٹ پر چار منزلہ رہائشی فلیٹس میں عمودی سیدھ، سریے کا معیار اور مکمل واٹر کیورنگ برقرار رکھنا۔',
     },
     specs: [
-      { label: 'Main Panel', value: '400A Fabricated MDB Panel' },
-      { label: 'Busbars', value: 'Dressed Solid Electrolytic Copper' },
-      { label: 'Backup Control', value: 'Automatic Transfer Switch (ATS)' },
-      { label: 'Earthing', value: 'Dedicated Low-Resistance Copper Bore' },
+      { label: 'Configuration', value: 'Ground + 3 Storeys Corner Flats' },
+      { label: 'Structural System', value: 'Grade-60 RCC Frame + Monolithic Staircase' },
+      { label: 'Curing Protocol', value: 'Hessian Gunny-Bag + Pond Water Curing' },
+      { label: 'Exterior Finish', value: 'Grooved Weather-Coat, SS Railings & Grilles' },
     ],
   },
-  'petrol-station-calibration-technical-servicing': {
+  'housing-society-roads-sewerage-infrastructure': {
     challenge: {
-      en: 'Multi-nozzle dispensing variance across high-volume shifts needed accurate volumetric calibration and rapid mechanical diagnostics without shutting down entire forecourts.',
-      ur: 'مصروف اوقات میں پیٹرول پمپ کی بندش کے بغیر متعدد نوزلز کی درست کیلیبریشن اور فوری مکینیکل مرمت درکار تھی۔',
+      en: 'Coordinating earthwork grading, heavy vibratory compaction, accurate sewerage invert slopes, and long-span precast boundary installation across wide developing housing parcels.',
+      ur: 'وسیع ہاؤسنگ سوسائٹی رقبے پر روڈ گریڈنگ، رولر کمپیکشن، سیوریج پائپ ڈھلان اور پری کاسٹ باؤنڈری وال کی مربوط تکمیل۔',
     },
     specs: [
-      { label: 'Testing Method', value: 'Standard Volumetric Prover Vessel' },
-      { label: 'Components', value: 'Flow Meters, Pulsers & Solenoids' },
-      { label: 'Tank Audit', value: 'Dip-Chart & Water-Finding Checks' },
-      { label: 'Coverage', value: 'Scheduled Preventive Maintenance' },
+      { label: 'Heavy Fleet', value: 'Volvo Excavators, Motor Grader & Dynapac Roller' },
+      { label: 'Sewerage System', value: 'Precast RCC Underground Main Pipelines' },
+      { label: 'Road & Walls', value: 'Interlocking Tuff-Tile Roads & Precast Walls' },
+      { label: 'Landmarks', value: 'Calligraphic Clock Tower Roundabout Monument' },
     ],
   },
-  'modern-architectural-residence-karachi': {
+  'highway-omc-canopy-technical-electrical': {
     challenge: {
-      en: 'Delivering a turnkey 500 sq yd luxury residence on fixed milestone budgets while integrating concealed modern electrical infrastructure and future-ready solar mounting.',
-      ur: '500 گز کے جدید ولا کو طے شدہ بجٹ میں مکمل کرنا اور خفیہ الیکٹریکل و سولر انفراسٹرکچر کو تعمیر کے دوران مربوط کرنا۔',
+      en: 'Performing overhead canopy electrical maintenance, dispenser commissioning, and mart interior fit-outs safely around active fuel operations and commercial tanker lanes.',
+      ur: 'فعال پیٹرول اسٹیشن اور ہیوی ٹینکر ٹریفک کے دوران محفوظ انداز میں کینوپی لائٹنگ سروسنگ، ڈسپنسر کمیشننگ اور مارٹ فٹ آؤٹ۔',
     },
     specs: [
-      { label: 'Plot & Covered Area', value: '500 Sq Yd · ~5,800 sq ft' },
-      { label: 'Structure', value: 'Grade-60 RCC + Anti-Termite Base' },
-      { label: 'Finishes', value: 'Executive Stucco, Woodwork & Tiles' },
-      { label: 'Energy Ready', value: 'Concealed Copper Wiring + Solar Pads' },
+      { label: 'Canopy Works', value: 'High-Clearance Soffit & LED Maintenance' },
+      { label: 'Fuel Operations', value: 'Dispenser Commissioning & Calibration Support' },
+      { label: 'Mart Interiors', value: 'Custom Woodwork, Gondolas & Split AC Fit-Out' },
+      { label: 'Coverage', value: 'Karachi Urban & Sindh Highway Corridors' },
+    ],
+  },
+  'northern-pakistan-rcc-commercial-structure': {
+    challenge: {
+      en: 'Executing dense seismic-zone RCC reinforcement, shuttering, and masonry logistics in high-altitude mountainous terrain subject to snow and cold curing temperatures.',
+      ur: 'شمالی پاکستان کے پہاڑی اور سرد ماحول میں زلزلہ پروف آر سی سی ری انفورسمنٹ، شٹرنگ اور چنائی کے معیار کو برقرار رکھنا۔',
+    },
+    specs: [
+      { label: 'Region', value: 'Northern Region, Pakistan' },
+      { label: 'Structural Spec', value: 'Seismic-Zone Dense RCC Column & Beam Frame' },
+      { label: 'Envelope', value: 'Concrete Block Masonry + RCC Lintel Beams' },
+      { label: 'MEP Rough-In', value: 'Concealed Wall Conduits & Custom MS Fabrication' },
     ],
   },
 };
@@ -178,42 +190,42 @@ export const PROJECT_CASE_DETAILS = {
 export const QUALITY_CHECKPOINTS = [
   {
     step: '01',
-    title: { en: 'Soil, Excavation & Anti-Termite', ur: 'کھدائی اور اینٹی ٹرمائٹ ٹریٹمنٹ' },
+    title: { en: 'Auto-Level Survey & Site Compaction', ur: 'آٹو لیول سروے اور کمپیکشن' },
     detail: {
-      en: 'Layout string-line verification, level bench-marking, compacted bed preparation, and chemical anti-termite spray prior to lean concrete.',
-      ur: 'درست لے آؤٹ، لیول مارکنگ، مضبوط کمپیکشن اور لین کنکریٹ سے پہلے کیمیکل اینٹی ٹرمائٹ اسپرے۔',
+      en: 'Optical auto-level benchmark verification, lime layout marking with PPE crews, and vibratory plate/roller soil compaction prior to lean concrete.',
+      ur: 'آٹو لیول انسٹرومنٹ سے پیمائش، پی پی ای ٹیم کے ساتھ لے آؤٹ مارکنگ اور لین کنکریٹ سے پہلے مشین کمپیکشن۔',
     },
   },
   {
     step: '02',
-    title: { en: 'Rebar Cage & Shuttering Inspection', ur: 'سریا اور شٹرنگ کا معائنہ' },
+    title: { en: 'Grade-60 Rebar & Cover Block Inspection', ur: 'گریڈ-60 سریا اور کور بلاک معائنہ' },
     detail: {
-      en: 'Grade-60 bar diameter, spacing, stirrup hooks, concrete cover blocks, and watertight shuttering alignment checked before every pour.',
-      ur: 'ڈھلائی سے پہلے گریڈ-60 سریے کا گیج، فاصلہ، کنکریٹ کور بلاکس اور مضبوط شٹرنگ کی مکمل جانچ۔',
+      en: 'Verified Grade-60 steel bar gauge, double-mesh tank pit spacing, seismic stirrup hooks, and concrete cover spacers inspected before pouring.',
+      ur: 'ڈھلائی سے پہلے گریڈ-60 سریے کا گیج، ڈبل میش ٹینک پٹ، اسٹرپس اور کنکریٹ کور بلاکس کی مکمل جانچ۔',
     },
   },
   {
     step: '03',
-    title: { en: 'Vibrated Casting & Pond Curing', ur: 'وائبریٹڈ ڈھلائی اور مکمل کیورنگ' },
+    title: { en: 'Concrete Cube Testing, Bitumen & Hessian Curing', ur: 'کنکریٹ کیوب ٹیسٹنگ، بٹومین اور ٹاٹ کیورنگ' },
     detail: {
-      en: 'Controlled water-cement ratio, mechanical poker vibration to eliminate honeycombing, and disciplined continuous water curing.',
-      ur: 'متوازن سیمنٹ تناسب، مکینیکل وائبریٹر کا استعمال اور مضبوطی کے لیے باقاعدہ کیورنگ۔',
+      en: 'Fresh concrete cube molds cast for 7/28-day PSI lab tests, bitumen waterproofing applied to all footings/plinth beams, and gunny-bag curing maintained on columns.',
+      ur: '7 اور 28 روزہ لیب ٹیسٹنگ کے لیے کنکریٹ کیوب مولڈز، فاؤنڈیشنز پر بٹومین کوٹنگ اور کالمز کی ٹاٹ کیورنگ۔',
     },
   },
   {
     step: '04',
-    title: { en: 'MEP, Calibration & Solar Testing', ur: 'الیکٹریکل، کیلیبریشن اور سولر ٹیسٹنگ' },
+    title: { en: 'Power Room, Solar & Calibration Testing', ur: 'پاور روم، سولر اور کیلیبریشن ٹیسٹنگ' },
     detail: {
-      en: 'Circuit continuity, earth resistance testing, pressure/leak checks, volumetric fuel calibration, and solar inverter load verification.',
-      ur: 'سرکٹ ٹیسٹنگ، ارتھ ریزسٹنس جانچ، لیکیج چیک، فیول کیلیبریشن اور سولر انورٹر لوڈ ٹیسٹنگ۔',
+      en: 'Copper busbar dressing, Inverex/LiFePO4 load synchronization, canopy LED testing, copper earthing checks, and volumetric fuel dispenser calibration.',
+      ur: 'کاپر بس بار ڈریسنگ، انوریکس و لیتھیم لوڈ ٹیسٹنگ، کینوپی ایل ای ڈی چیک، ارتھنگ اور فیول کیلیبریشن۔',
     },
   },
   {
     step: '05',
-    title: { en: 'Client Walkthrough & Clean Handover', ur: 'کلائنٹ معائنہ اور صاف حوالگی' },
+    title: { en: 'Client Walkthrough & Inauguration Handover', ur: 'کلائنٹ معائنہ اور افتتاحی حوالگی' },
     detail: {
-      en: 'Joint snag-list walkthrough with the client, labeled DB/system handover, and dependable ongoing technical support in Karachi.',
-      ur: 'کلائنٹ کے ساتھ مکمل معائنہ، لیبل شدہ سسٹم کی حوالگی اور بعد از تکمیل مستقل معاونت۔',
+      en: 'Joint site walkthrough with the owner, labeled electrical/solar handover, and dependable ongoing technical support across Karachi & Sindh.',
+      ur: 'کلائنٹ کے ساتھ مکمل معائنہ، لیبل شدہ سسٹم کی حوالگی اور بعد از تکمیل مستقل تکنیکی معاونت۔',
     },
   },
 ];

@@ -6,6 +6,7 @@ import { useSite } from '../../context/SiteContext';
 import { PageHero, Reveal } from '../../components/ui/MotionPrimitives';
 import { PillButton } from '../../components/ui/PillButton';
 import { getLocalized } from '../../utils/localize';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { usePageSeo } from '../../utils/seo';
 
 export function TeamPage() {
@@ -30,7 +31,7 @@ export function TeamPage() {
         titlePrimary={t('team.titlePrimary')}
         titleAccent={t('team.titleAccent')}
         subtitle={t('team.subtitle')}
-        backgroundImage="/images/technical-calibration.jpg"
+        backgroundImage={cloudinarySitePhoto('team-site-layout-supervision')}
         breadcrumbs={[
           { label: t('nav.home'), to: '/' },
           { label: t('nav.team') },

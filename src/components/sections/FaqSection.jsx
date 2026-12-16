@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown, HelpCircle, Phone } from 'lucide-react';
 import { SITE_FAQS } from '../../data/engineeringDetails';
+import { cloudinarySitePhoto } from '../../services/cloudinaryService';
 import { getLocalized } from '../../utils/localize';
 import { Reveal } from '../ui/MotionPrimitives';
 
@@ -29,6 +30,37 @@ export function FaqSection() {
                 ? 'ہمارے تحریری BOQ، مرحلہ وار ادائیگی، پیٹرول پمپ کیلیبریشن اور سولر اقساط سے متعلق اہم سوالات۔'
                 : 'Straightforward answers on written BOQ contracts, milestone payments, petrol pump civil & calibration works, and solar installments in Karachi.'}
             </p>
+
+            <div className="mt-7 overflow-hidden rounded-2xl border border-[#DFD5C9] bg-[#FBF8F4] shadow-sm">
+              <div className="relative aspect-[4/3.1] overflow-hidden bg-[#EDE5DC]">
+                <img
+                  src={cloudinarySitePhoto('team-auto-level-engineers')}
+                  alt={lang === 'ur' ? 'سائٹ انجینئرز آٹو لیول سروے کرتے ہوئے' : 'Tawakkal Engineering site survey team'}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#091622]/70 via-transparent to-transparent" />
+                <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full bg-[#091622]/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  {lang === 'ur' ? 'مفت سائٹ معائنہ — کراچی و سندھ' : 'Free Site Inspection · Karachi & Sindh'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+                <div className="text-xs">
+                  <p className="font-bold text-[#101E2B]">
+                    {lang === 'ur' ? 'براہِ راست انجینئر سے بات کریں' : 'Speak Directly With Our Team'}
+                  </p>
+                  <p className="text-[11px] text-stone-500">0336-2443915 · 0300-0591813</p>
+                </div>
+                <a
+                  href="tel:+923362443915"
+                  aria-label="Call Tawakkal Engineering"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0167C1] text-white transition hover:bg-[#091622]"
+                >
+                  <Phone className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-3 lg:col-span-8">
